@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-display-lg text-display-lg text-primary">Report Generator</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Generate and export comprehensive institutional insights.</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-2 px-md py-sm border border-secondary text-secondary font-medium rounded hover:bg-secondary/5 transition-all">
+<span class="material-symbols-outlined">print</span>
+                        Print View
+                    </button>
+<button class="flex items-center gap-2 px-md py-sm bg-primary text-on-secondary font-medium rounded hover:opacity-90 transition-all shadow-sm">
+<span class="material-symbols-outlined">add</span>
+                        New Custom Report
+                    </button>
+</div>
+</div>
+<!-- Bento Grid - Report Templates -->
+<div class="grid grid-cols-12 gap-lg mb-xl">
+<!-- Large Template Card: Attendance -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex justify-between items-start mb-lg">
+<div>
+<h3 class="font-title-sm text-title-sm text-primary">Attendance Summary</h3>
+<p class="text-body-sm text-on-surface-variant">Last 30 days institutional presence metrics.</p>
+</div>
+<div class="flex gap-sm">
+<button class="p-1 hover:bg-surface-container-high rounded" title="Export PDF"><span class="material-symbols-outlined text-on-surface-variant">picture_as_pdf</span></button>
+<button class="p-1 hover:bg-surface-container-high rounded" title="Export Excel"><span class="material-symbols-outlined text-on-surface-variant">table_chart</span></button>
+</div>
+</div>
+<!-- Simplified Visual Chart Area -->
+<div class="h-64 flex items-end justify-between gap-md mb-lg">
+<div class="w-full bg-surface-container-low rounded-t-lg relative group overflow-hidden" style="height: 85%;">
+<div class="absolute inset-x-0 bottom-0 bg-secondary group-hover:bg-secondary/80 transition-all duration-500 h-full"></div>
+</div>
+<div class="w-full bg-surface-container-low rounded-t-lg relative group overflow-hidden" style="height: 72%;">
+<div class="absolute inset-x-0 bottom-0 bg-secondary group-hover:bg-secondary/80 transition-all duration-500 h-full"></div>
+</div>
+<div class="w-full bg-surface-container-low rounded-t-lg relative group overflow-hidden" style="height: 94%;">
+<div class="absolute inset-x-0 bottom-0 bg-secondary group-hover:bg-secondary/80 transition-all duration-500 h-full"></div>
+</div>
+<div class="w-full bg-surface-container-low rounded-t-lg relative group overflow-hidden" style="height: 68%;">
+<div class="absolute inset-x-0 bottom-0 bg-secondary group-hover:bg-secondary/80 transition-all duration-500 h-full"></div>
+</div>
+<div class="w-full bg-surface-container-low rounded-t-lg relative group overflow-hidden" style="height: 88%;">
+<div class="absolute inset-x-0 bottom-0 bg-secondary group-hover:bg-secondary/80 transition-all duration-500 h-full"></div>
+</div>
+<div class="w-full bg-surface-container-low rounded-t-lg relative group overflow-hidden" style="height: 82%;">
+<div class="absolute inset-x-0 bottom-0 bg-secondary group-hover:bg-secondary/80 transition-all duration-500 h-full"></div>
+</div>
+<div class="w-full bg-surface-container-low rounded-t-lg relative group overflow-hidden" style="height: 91%;">
+<div class="absolute inset-x-0 bottom-0 bg-secondary group-hover:bg-secondary/80 transition-all duration-500 h-full"></div>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-md pt-md border-t border-outline-variant">
+<div>
+<p class="text-label-xs text-on-surface-variant uppercase">Average Rate</p>
+<p class="text-headline-md font-bold text-primary">92.4%</p>
+</div>
+<div>
+<p class="text-label-xs text-on-surface-variant uppercase">Peak Day</p>
+<p class="text-headline-md font-bold text-primary">Wed</p>
+</div>
+<div>
+<p class="text-label-xs text-on-surface-variant uppercase">Total Absent</p>
+<p class="text-headline-md font-bold text-error">42</p>
+</div>
+<div class="flex items-center justify-end">
+<button class="px-md py-sm bg-secondary text-on-secondary rounded font-medium text-body-sm">View Details</button>
+</div>
+</div>
+</div>
+<!-- Template Selector Column -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-lg">
+<!-- Template Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm hover:border-secondary transition-all cursor-pointer group">
+<div class="flex gap-md">
+<div class="h-12 w-12 bg-secondary/10 rounded flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-primary">Student Progress Report</h4>
+<p class="text-body-sm text-on-surface-variant">Individual academic trajectory and growth analysis.</p>
+</div>
+</div>
+</div>
+<!-- Template Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm hover:border-secondary transition-all cursor-pointer group border-l-4 border-l-secondary">
+<div class="flex gap-md">
+<div class="h-12 w-12 bg-secondary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-primary">Class Performance</h4>
+<p class="text-body-sm text-on-surface-variant">Cross-comparative analytics between year groups.</p>
+</div>
+</div>
+</div>
+<!-- Report Export Options Glassmorphism Card -->
+<div class="flex-1 bg-primary text-on-secondary rounded-xl p-lg relative overflow-hidden">
+<div class="absolute -right-8 -bottom-8 opacity-10">
+<span class="material-symbols-outlined text-[140px]">ios_share</span>
+</div>
+<h4 class="font-title-sm text-title-sm mb-md relative z-10">Export Current View</h4>
+<div class="space-y-sm relative z-10">
+<button class="w-full flex items-center justify-between p-3 bg-white/10 hover:bg-white/20 rounded transition-all">
+<span class="flex items-center gap-3"><span class="material-symbols-outlined">picture_as_pdf</span> PDF Document (.pdf)</span>
+<span class="material-symbols-outlined">download</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 bg-white/10 hover:bg-white/20 rounded transition-all">
+<span class="flex items-center gap-3"><span class="material-symbols-outlined">description</span> Excel Sheet (.xlsx)</span>
+<span class="material-symbols-outlined">download</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 bg-white/10 hover:bg-white/20 rounded transition-all">
+<span class="flex items-center gap-3"><span class="material-symbols-outlined">csv</span> CSV Data (.csv)</span>
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Summary Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-sm text-title-sm text-primary">Class Performance Summary (Term 2)</h3>
+<div class="flex gap-sm">
+<select class="bg-surface-container-low border-outline-variant rounded py-1 px-3 text-body-sm text-on-surface">
+<option>All Departments</option>
+<option>Science</option>
+<option>Humanities</option>
+</select>
+<button class="p-2 border border-outline-variant rounded hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low sticky top-0">
+<tr>
+<th class="px-lg py-md text-label-xs text-on-surface-variant uppercase font-bold tracking-wider">Class ID</th>
+<th class="px-lg py-md text-label-xs text-on-surface-variant uppercase font-bold tracking-wider">Course Name</th>
+<th class="px-lg py-md text-label-xs text-on-surface-variant uppercase font-bold tracking-wider">Enrollment</th>
+<th class="px-lg py-md text-label-xs text-on-surface-variant uppercase font-bold tracking-wider">Avg Grade</th>
+<th class="px-lg py-md text-label-xs text-on-surface-variant uppercase font-bold tracking-wider">Status</th>
+<th class="px-lg py-md text-label-xs text-on-surface-variant uppercase font-bold tracking-wider">Trend</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md text-body-sm font-medium">CS-101</td>
+<td class="px-lg py-md text-body-sm">Introduction to Computing</td>
+<td class="px-lg py-md text-body-sm">124 Students</td>
+<td class="px-lg py-md text-body-sm">84.2%</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 bg-green-100 text-green-800 text-label-xs font-bold rounded-full uppercase">On Track</span>
+</td>
+<td class="px-lg py-md text-green-600"><span class="material-symbols-outlined">trending_up</span> +2.1%</td>
+</tr>
+<tr class="bg-surface-container-low/20 hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md text-body-sm font-medium">PHY-204</td>
+<td class="px-lg py-md text-body-sm">Advanced Quantum Physics</td>
+<td class="px-lg py-md text-body-sm">48 Students</td>
+<td class="px-lg py-md text-body-sm">76.8%</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-label-xs font-bold rounded-full uppercase">Review Needed</span>
+</td>
+<td class="px-lg py-md text-on-surface-variant"><span class="material-symbols-outlined">trending_flat</span> 0%</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md text-body-sm font-medium">MATH-302</td>
+<td class="px-lg py-md text-body-sm">Complex Variables</td>
+<td class="px-lg py-md text-body-sm">62 Students</td>
+<td class="px-lg py-md text-body-sm">68.4%</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 bg-red-100 text-red-800 text-label-xs font-bold rounded-full uppercase">At Risk</span>
+</td>
+<td class="px-lg py-md text-red-600"><span class="material-symbols-outlined">trending_down</span> -4.5%</td>
+</tr>
+<tr class="bg-surface-container-low/20 hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md text-body-sm font-medium">LIT-110</td>
+<td class="px-lg py-md text-body-sm">Contemporary Literature</td>
+<td class="px-lg py-md text-body-sm">89 Students</td>
+<td class="px-lg py-md text-body-sm">88.9%</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 bg-green-100 text-green-800 text-label-xs font-bold rounded-full uppercase">On Track</span>
+</td>
+<td class="px-lg py-md text-green-600"><span class="material-symbols-outlined">trending_up</span> +1.2%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md flex justify-between items-center bg-surface-container-low">
+<p class="text-body-sm text-on-surface-variant">Showing 1 to 4 of 28 classes</p>
+<div class="flex gap-2">
+<button class="p-1 border border-outline-variant rounded bg-surface-container-lowest disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-1 border border-outline-variant rounded bg-surface-container-lowest">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('.cursor-pointer').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+{% endblock %}

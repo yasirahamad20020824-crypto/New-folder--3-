@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- TopNavBar Shell -->
+<header class="h-16 flex items-center justify-between px-lg bg-surface-container-lowest border-b border-outline-variant shadow-sm z-40 sticky top-0">
+<div class="flex items-center gap-xl flex-1">
+<span class="font-title-sm text-title-sm font-semibold text-primary">Student Management System</span>
+<div class="relative w-full max-w-md focus-within:ring-2 focus-within:ring-secondary/50 rounded-lg transition-all">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full bg-surface-container-high border-none rounded-lg pl-10 pr-4 py-2 font-body-sm text-body-sm focus:ring-0 focus:outline-none" id="omniSearch" placeholder="Quick search by name, ID, or grade..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="backup">backup</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="font-label-md text-label-md font-semibold text-on-surface">Admin User</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Super Administrator</p>
+</div>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full border-2 border-secondary/20" data-alt="A professional headshot of a corporate administrator in a modern office. They are wearing a sharp charcoal suit with a friendly and confident expression. The background is a blurred high-end university campus lobby with warm wooden accents and natural sunlight filtering through large glass windows. Professional photography style, clean and sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABIpwNgXbpzFX5XmwtMQWajbIeEq0m_Gix983foKI4dNl_GGXmxPVM-cTcoPTMijMfZvTi9Ict9jLdkAd4znHfVnAp-Geg8Q3qgW76EP4Rgp5yrnz1DkyVKI7Umm68Qah-DGGnXrAEexHu2GLf_Hkj-bxc_YsOdZK9DfLmiLVeBvgSyhIAJszIa10hwPmtfb8tFpuSV84roT4yrmAf3EXuAtdWdN8_fDhJ3kjcTB7JJW9KzDH8xHVbolCeHZecA6ZpNmQP9V1T"/>
+</div>
+</div>
+</header>
+<!-- Dynamic Content -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Filters Sidebar (Sub-Panel) -->
+<aside class="w-72 bg-white border-r border-outline-variant p-lg flex flex-col">
+<div class="flex items-center justify-between mb-lg">
+<h2 class="font-title-sm text-title-sm text-primary">Advanced Filters</h2>
+<button class="text-secondary font-label-md text-label-md hover:underline">Clear All</button>
+</div>
+<div class="space-y-lg flex-1 overflow-y-auto pr-xs">
+<!-- Filter Group: Grade -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Academic Grade</label>
+<div class="space-y-xs">
+<label class="flex items-center gap-3 p-2 hover:bg-background rounded cursor-pointer group">
+<input class="w-4 h-4 rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Grade 10</span>
+<span class="ml-auto font-label-xs text-label-xs text-on-surface-variant opacity-60">124</span>
+</label>
+<label class="flex items-center gap-3 p-2 hover:bg-background rounded cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Grade 11</span>
+<span class="ml-auto font-label-xs text-label-xs text-on-surface-variant opacity-60">98</span>
+</label>
+<label class="flex items-center gap-3 p-2 hover:bg-background rounded cursor-pointer group">
+<input class="w-4 h-4 rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Grade 12</span>
+<span class="ml-auto font-label-xs text-label-xs text-on-surface-variant opacity-60">112</span>
+</label>
+</div>
+</div>
+<!-- Filter Group: Enrollment Year -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Enrollment Year</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm focus:ring-2 focus:ring-secondary focus:border-secondary">
+<option>All Years</option>
+<option>2024</option>
+<option>2023</option>
+<option>2022</option>
+</select>
+</div>
+<!-- Filter Group: Gender -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Gender</label>
+<div class="flex gap-2">
+<button class="flex-1 py-2 px-3 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-secondary/10 hover:border-secondary transition-all">Male</button>
+<button class="flex-1 py-2 px-3 bg-secondary/10 border border-secondary text-secondary rounded-lg font-label-md text-label-md">Female</button>
+</div>
+</div>
+<!-- Filter Group: Blood Group -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Blood Group</label>
+<div class="grid grid-cols-4 gap-2">
+<button class="py-2 border border-outline-variant rounded hover:bg-surface-container text-xs font-bold">A+</button>
+<button class="py-2 border border-outline-variant rounded hover:bg-surface-container text-xs font-bold">A-</button>
+<button class="py-2 border border-outline-variant rounded hover:bg-surface-container text-xs font-bold">B+</button>
+<button class="py-2 border border-outline-variant rounded hover:bg-surface-container text-xs font-bold">B-</button>
+<button class="py-2 border border-outline-variant rounded hover:bg-surface-container text-xs font-bold">O+</button>
+<button class="py-2 border border-outline-variant rounded hover:bg-surface-container text-xs font-bold">O-</button>
+<button class="py-2 border border-outline-variant rounded hover:bg-surface-container text-xs font-bold">AB+</button>
+<button class="py-2 border border-outline-variant rounded hover:bg-surface-container text-xs font-bold">AB-</button>
+</div>
+</div>
+</div>
+<div class="pt-lg mt-auto">
+<button class="w-full bg-primary text-on-secondary py-3 rounded-lg font-title-sm text-title-sm hover:opacity-90 transition-all flex items-center justify-center gap-2 shadow-md">
+<span class="material-symbols-outlined" data-icon="filter_alt">filter_alt</span>
+                        Apply Search
+                    </button>
+</div>
+</aside>
+<!-- Table Section -->
+<section class="flex-1 p-lg overflow-hidden flex flex-col gap-lg">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-display-lg text-display-lg text-primary">Student Directory</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Showing <span class="font-bold text-secondary">24</span> active students based on your current filters.</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+                            Export CSV
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="print">print</span>
+                            Print
+                        </button>
+</div>
+</div>
+<!-- High Efficiency Data Grid -->
+<div class="flex-1 bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-x-auto table-container flex-1">
+<table class="w-full text-left border-collapse" id="studentTable">
+<thead class="sticky top-0 bg-surface-container-low z-10">
+<tr>
+<th class="p-md font-label-md text-label-md text-on-surface-variant border-b border-outline-variant w-12">
+<input class="rounded border-outline" type="checkbox"/>
+</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant border-b border-outline-variant uppercase">Student Name</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant border-b border-outline-variant uppercase">Student ID</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant border-b border-outline-variant uppercase">Grade</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant border-b border-outline-variant uppercase">Enrollment</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant border-b border-outline-variant uppercase">Attendance</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant border-b border-outline-variant uppercase">Status</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant border-b border-outline-variant uppercase text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+    {% for student in students %}
+    <tr class="hover:bg-background/50 transition-colors">
+        <td class="p-md"><input class="rounded border-outline" type="checkbox"/></td>
+        <td class="p-md">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-bold text-xs">{{ student.first_name[0] }}{{ student.last_name[0] }}</div>
+                <div>
+                    <a href="{{ url_for('student_details') }}" class="font-label-md text-label-md text-primary search-target hover:underline">{{ student.first_name }} {{ student.last_name }}</a>
+                    <p class="font-label-xs text-label-xs text-on-surface-variant">{{ student.email }}</p>
+                </div>
+            </div>
+        </td>
+        <td class="p-md font-body-sm text-body-sm text-on-surface search-target">#STU-{{ student.id }}</td>
+        <td class="p-md"><span class="font-body-sm text-body-sm px-2 py-1 bg-surface-container rounded-md">Grade {{ student.grade }}</span></td>
+        <td class="p-md font-body-sm text-body-sm">{{ student.enrollment_date }}</td>
+        <td class="p-md">
+            <div class="w-24 h-2 bg-surface-container rounded-full overflow-hidden">
+                <div class="h-full bg-secondary w-[92%]"></div>
+            </div>
+            <p class="text-[10px] mt-1 font-bold">92% Average</p>
+        </td>
+        <td class="p-md">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-800">Active</span>
+        </td>
+        <td class="p-md text-right">
+            <button class="p-1 hover:bg-surface-container rounded transition-all"><span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span></button>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8" class="p-md text-center text-on-surface-variant py-8">No students enrolled yet. Try adding one!</td></tr>
+    {% endfor %}
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="p-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="font-label-md text-label-md text-on-surface-variant">Rows per page:</span>
+<select class="bg-transparent border-none font-bold text-sm focus:ring-0">
+<option>10</option>
+<option>25</option>
+<option>50</option>
+</select>
+</div>
+<div class="flex items-center gap-lg">
+<span class="font-label-md text-label-md text-on-surface-variant">1-4 of 24</span>
+<div class="flex gap-2">
+<button class="p-1 rounded hover:bg-surface-container disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+        // Real-time Search & Highlight Logic
+        const searchInput = document.getElementById('omniSearch');
+        const searchTargets = document.querySelectorAll('.search-target');
+        const rows = document.querySelectorAll('#studentTable tbody tr');
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            
+            rows.forEach(row => {
+                const textElements = row.querySelectorAll('.search-target');
+                let found = false;
+                
+                textElements.forEach(el => {
+                    const originalText = el.getAttribute('data-original') || el.innerText;
+                    if (!el.getAttribute('data-original')) el.setAttribute('data-original', originalText);
+
+                    if (query && originalText.toLowerCase().includes(query)) {
+                        found = true;
+                        const regex = new RegExp(`(${query})`, 'gi');
+                        el.innerHTML = originalText.replace(regex, '<span class="highlight-match">$1</span>');
+                    } else {
+                        el.innerText = originalText;
+                    }
+                });
+
+                if (query) {
+                    if (found) {
+                        row.classList.remove('hidden');
+                    } else {
+                        row.classList.add('hidden');
+                    }
+                } else {
+                    row.classList.remove('hidden');
+                }
+            });
+        });
+
+        // Toggle Active State Micro-interactions
+        const filterButtons = document.querySelectorAll('.grid button, .flex button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                if(this.classList.contains('border-outline-variant')) {
+                    // Check if it's part of a group that needs exclusivity
+                    const parent = this.parentElement;
+                    if (parent.classList.contains('grid') || parent.classList.contains('flex')) {
+                        parent.querySelectorAll('button').forEach(b => {
+                            b.classList.remove('bg-secondary/10', 'border-secondary', 'text-secondary');
+                            b.classList.add('border-outline-variant');
+                        });
+                    }
+                    
+                    this.classList.remove('border-outline-variant');
+                    this.classList.add('bg-secondary/10', 'border-secondary', 'text-secondary');
+                } else {
+                    this.classList.add('border-outline-variant');
+                    this.classList.remove('bg-secondary/10', 'border-secondary', 'text-secondary');
+                }
+            });
+        });
+    </script>
+{% endblock %}

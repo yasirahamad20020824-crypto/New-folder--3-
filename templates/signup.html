@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up - Student Management System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#bcc7de",
+                        "on-secondary-fixed": "#001a42",
+                        "surface-tint": "#545f73",
+                        "primary-fixed": "#d8e3fb",
+                        "on-primary-container": "#8590a6",
+                        "inverse-surface": "#2d3133",
+                        "on-background": "#191c1e",
+                        "on-tertiary-container": "#8191a9",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "tertiary": "#041528",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#bcc7de",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-container": "#1a2a3e",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "background": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#111c2d",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#2170e4",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface": "#f7f9fb",
+                        "on-surface-variant": "#45474c",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-surface": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-error-container": "#93000a",
+                        "outline": "#75777d",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-secondary-container": "#fefcff",
+                        "primary": "#091426",
+                        "outline-variant": "#c5c6cd",
+                        "secondary": "#0058be",
+                        "surface-variant": "#e0e3e5",
+                        "primary-container": "#1e293b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "gutter": "20px",
+                        "sidebar-width": "260px",
+                        "container-max": "1440px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "label-xs": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-xs": ["11px", {"lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["13px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .form-input-focus:focus {
+            border-color: #0058be;
+            box-shadow: 0 0 0 3px rgba(0, 88, 190, 0.15);
+            outline: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row bg-background">
+<!-- Left Side: Branding and Visual (Suppressed Nav Shell for Transactional Page) -->
+<div class="hidden md:flex w-1/2 bg-primary items-center justify-center p-xl relative overflow-hidden">
+<!-- Background Pattern Decor -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle at 2px 2px, #ffffff 1px, transparent 0); background-size: 40px 40px;"></div>
+</div>
+<div class="z-10 text-center max-w-md">
+<div class="inline-flex items-center justify-center p-md bg-secondary rounded-xl mb-lg shadow-lg">
+<span class="material-symbols-outlined text-on-secondary !text-4xl">school</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-secondary mb-md">EduManager</h1>
+<p class="font-body-md text-body-md text-on-secondary/80 leading-relaxed">
+                Empowering academic institutions with advanced student record keeping, attendance tracking, and performance analytics.
+            </p>
+<div class="mt-xl grid grid-cols-2 gap-md text-left">
+<div class="bg-white/5 p-md border border-white/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary mb-xs">verified</span>
+<p class="font-label-md text-label-md text-on-secondary">Secure Data</p>
+<p class="font-body-sm text-body-sm text-on-secondary/60">Enterprise encryption</p>
+</div>
+<div class="bg-white/5 p-md border border-white/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary mb-xs">speed</span>
+<p class="font-label-md text-label-md text-on-secondary">Fast Entry</p>
+<p class="font-body-sm text-body-sm text-on-secondary/60">Bulk processing tools</p>
+</div>
+</div>
+</div>
+<!-- Hero Image (Decorative Background) -->
+<img alt="Educational Environment" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-20" data-alt="A high-end, contemporary university common room with clean lines and large windows. The interior design features a corporate-modern aesthetic with sleek wood accents and minimalist furniture in a primary deep navy and soft white color palette. Sunlight filters through the glass, creating a professional and focused atmosphere. The mood is academically prestigious and technologically forward-thinking." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMxzegHexsEfwrbx4YH9sSJggcxAACM6AR7WS54ZPjb9Uh3CqQoRwuPvN6qVA_bzIkzudWpmTQQ44-9DZy1p0edJfdw7KgbtVQUGCduSt9gRM9QY_7o70BDx0lSz0mazIZjJ7I0uTMGeTYEV1MGjCzx-3ZmNANlVeF2wSREV1S52M-tzcQ_lDZ13OmZNfpCceE_OzGoe0yXb09eXyyHdR3p-WYaEG-1hBRCN4-0NpO-2YmpLhtmDr5NQFXzH1mmBLvs1cAqCXv"/>
+</div>
+<!-- Right Side: Sign Up Form -->
+<main class="flex-1 flex items-center justify-center p-gutter">
+<div class="w-full max-w-[480px]">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-xl shadow-sm">
+<!-- Header -->
+<div class="mb-lg">
+<div class="md:hidden flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-secondary !text-2xl">school</span>
+<span class="font-title-sm text-title-sm text-primary">EduManager</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Create an Account</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Join the Student Management System for efficient record keeping.</p>
+</div>
+{% if error %}
+<div class="mb-4 p-3 bg-red-100 text-red-700 border border-red-200 rounded-lg font-body-sm text-body-sm flex items-center gap-2">
+    <span class="material-symbols-outlined text-[18px]">error</span>
+    {{ error }}
+</div>
+{% endif %}
+<!-- Form -->
+<form class="space-y-md" id="signup-form" method="POST" action="{{ url_for('signup') }}">
+<!-- Full Name -->
+<div class="space-y-xs">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="full_name">Full Name</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant/50 !text-xl">person</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded font-body-sm text-body-sm text-on-surface form-input-focus transition-all" id="full_name" name="full_name" placeholder="John Doe" required="" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div class="space-y-xs">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="email">Institutional Email</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant/50 !text-xl">mail</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded font-body-sm text-body-sm text-on-surface form-input-focus transition-all" id="email" name="username" placeholder="john.doe@institution.edu" required="" type="text"/>
+</div>
+</div>
+<!-- Role Selection -->
+<div class="space-y-xs">
+<label class="block font-label-md text-label-md text-on-surface-variant">Role Selection</label>
+<div class="grid grid-cols-2 gap-sm">
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="role" type="radio" value="admin"/>
+<div class="p-md border border-outline-variant rounded flex flex-col items-center gap-xs transition-all peer-checked:border-secondary peer-checked:bg-secondary-container/5 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary peer-checked:text-secondary">admin_panel_settings</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Administrator</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="role" type="radio" value="staff"/>
+<div class="p-md border border-outline-variant rounded flex flex-col items-center gap-xs transition-all peer-checked:border-secondary peer-checked:bg-secondary-container/5 hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary peer-checked:text-secondary">person_pin_circle</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Staff / Faculty</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Password Group -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="password">Password</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant/50 !text-xl">lock</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded font-body-sm text-body-sm text-on-surface form-input-focus transition-all" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="confirm_password">Confirm Password</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant/50 !text-xl">lock_reset</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded font-body-sm text-body-sm text-on-surface form-input-focus transition-all" id="confirm_password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+</div>
+<!-- Terms -->
+<div class="flex items-start gap-sm pt-xs">
+<input class="mt-1 h-4 w-4 rounded border-outline-variant text-secondary focus:ring-secondary/50" id="terms" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface-variant" for="terms">
+                            I agree to the <a class="text-secondary hover:underline" href="#">Terms of Service</a> and <a class="text-secondary hover:underline" href="#">Privacy Policy</a>.
+                        </label>
+</div>
+<!-- Actions -->
+<div class="pt-md space-y-md">
+<button class="w-full py-3 bg-primary text-on-secondary font-label-md text-label-md rounded flex items-center justify-center gap-sm hover:bg-primary/90 active:scale-[0.98] transition-all shadow-md" id="register-btn" type="submit">
+<span>Register Account</span>
+<span class="material-symbols-outlined !text-lg">arrow_forward</span>
+</button>
+<div class="flex items-center gap-md">
+<div class="flex-1 h-px bg-outline-variant"></div>
+<span class="font-label-xs text-label-xs text-on-surface-variant/60 uppercase">Already Registered?</span>
+<div class="flex-1 h-px bg-outline-variant"></div>
+</div>
+<a class="w-full py-2.5 border border-secondary text-secondary font-label-md text-label-md rounded flex items-center justify-center gap-sm hover:bg-secondary/5 transition-colors" href="/login">
+                            Sign In to Existing Account
+                        </a>
+</div>
+</form>
+</div>
+<!-- Footer Meta -->
+<div class="mt-xl text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant/70">
+                    © 2024 Student Management System. All Rights Reserved.
+                </p>
+<div class="flex justify-center gap-md mt-sm">
+<a class="font-label-xs text-label-xs text-on-surface-variant hover:text-secondary" href="#">Help Center</a>
+<a class="font-label-xs text-label-xs text-on-surface-variant hover:text-secondary" href="#">System Status</a>
+</div>
+</div>
+</div>
+</main>
+<script>
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm_password");
+    const form = document.getElementById("signup-form");
+    const btn = document.getElementById("register-btn");
+
+    form.addEventListener('submit', function(e) {
+        // Validate passwords match
+        if (password.value !== confirmPassword.value) {
+            e.preventDefault();
+            confirmPassword.setCustomValidity("Passwords don't match!");
+            confirmPassword.reportValidity();
+            return;
+        }
+        confirmPassword.setCustomValidity('');
+        // Show loading state and allow form to submit normally
+        btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Creating Account...';
+        btn.disabled = true;
+    });
+
+    confirmPassword.addEventListener('input', function() {
+        if (password.value !== confirmPassword.value) {
+            confirmPassword.setCustomValidity("Passwords don't match!");
+        } else {
+            confirmPassword.setCustomValidity('');
+        }
+    });
+</script>
+</body></html>

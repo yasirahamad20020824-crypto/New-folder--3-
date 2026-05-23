@@ -1,0 +1,378 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 h-16 w-[calc(100%-260px)] flex items-center justify-between px-gutter z-40 bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-gutter">
+<span class="font-title-sm text-title-sm font-semibold text-primary">Student Management System</span>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-secondary/50 font-body-sm text-body-sm w-64" placeholder="Search records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="backup">backup</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="font-label-md text-label-md text-primary font-bold">Admin User</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase">Registrar</p>
+</div>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full border-2 border-surface-container-high object-cover" data-alt="A professional headshot of a corporate administrator in a bright office setting. The lighting is soft and natural, emphasizing a professional yet approachable demeanor. The background features a blurred modern workspace with neutral tones and clean lines, adhering to a minimalist light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo2cXKYD8byRfLnasJQXMRyq_2DR0NzAckIrwezbdxj2j8QLT7vvDaZuXdzj1rmO-iRwgdyqkP-kPTf43-feXW0qdoziRAON2slgelKZcBp6AwWHhDvr_9z5HVXgGrVtHcnY1Zw1ne-S-f6OaPAbLy1geUFtyOmSB9qBwA5K5lqN1KBZNgMwkICt7QAoQ30IfF0e88a9cGpcytEVTgSyrDKS0gFayQKHmUWP3RZZ8RrdPiX7tqBWyurOTiyFStTZjzenf0z-fp"/>
+</div>
+</div>
+</header>
+<!-- Canvas Area -->
+<div class="mt-16 p-lg max-w-[1440px] w-full mx-auto">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-lg text-on-surface-variant font-label-md text-label-md">
+<a class="hover:text-primary" href="#">Dashboard</a>
+<span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+<a class="hover:text-primary" href="#">Students</a>
+<span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-semibold">Yasir Ahamad</span>
+</nav>
+<!-- Profile Header Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden mb-lg flex flex-col md:flex-row shadow-sm">
+<div class="md:w-1/4 p-lg flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-outline-variant bg-surface-container-low/30">
+<div class="relative group">
+<img alt="Yasir Ahamad Photo" class="w-32 h-32 rounded-full object-cover border-4 border-white shadow-md" data-alt="A high-resolution portrait of a young male student named Yasir Ahamad, featuring a friendly and confident expression. He is photographed against a soft-focus academic background with neutral corporate colors. The lighting is clean and professional, creating a polished, high-end administrative profile look that aligns with a modern school management system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIjuJJUT_hOfZl9d6E0JXIr6IZEDlbdwL2Kx9x1zKolakeoAE9AQuC982eI0mK9aDw_ntF8tY5pAlNUSQW_lwq65iimDDHMUcFRbWsygTOP1nq_1-iQWs5f26du8HHxLC6bsJJSd61ZAAEvwTu8khrPytwm1pmijWifEdpYgabjqy6yfucJI_SD-h_UWXrkCnUFDg0Qldx0wcItIETQEExF-mMuYovYFZoYPiZuP--CF1e7_RG74o50Yv0kEVprExTKnvFychQ"/>
+<button class="absolute bottom-0 right-0 bg-secondary text-on-secondary p-1.5 rounded-full shadow-lg hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+</div>
+<div class="mt-md text-center">
+<h2 class="font-headline-md text-headline-md text-primary">Yasir Ahamad</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Student ID: <span class="font-bold text-primary">E2420672</span></p>
+</div>
+</div>
+<div class="flex-1 p-lg grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="space-y-4">
+<div>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider mb-1">Current Program</p>
+<p class="font-body-md text-body-md text-primary font-medium">B.Sc. Software Engineering</p>
+</div>
+<div>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider mb-1">Academic Year</p>
+<p class="font-body-md text-body-md text-primary font-medium">Level 300 - Semester II</p>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider mb-1">Email Address</p>
+<p class="font-body-md text-body-md text-primary font-medium">y.ahamad@edu.student.com</p>
+</div>
+<div>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider mb-1">Phone Number</p>
+<p class="font-body-md text-body-md text-primary font-medium">+1 (555) 902-3456</p>
+</div>
+</div>
+<div class="flex flex-col justify-between">
+<div class="flex gap-2 justify-end">
+<span class="px-3 py-1 bg-green-100 text-green-700 font-bold text-[11px] rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600"></span> ACTIVE
+                            </span>
+<span class="px-3 py-1 bg-blue-100 text-blue-700 font-bold text-[11px] rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> FULL-TIME
+                            </span>
+</div>
+<div class="flex gap-sm justify-end">
+<button class="bg-primary text-on-secondary px-4 py-2 font-label-md text-label-md rounded-lg flex items-center gap-2 hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="send">send</span>
+                                Message
+                            </button>
+<button class="border border-outline text-primary px-4 py-2 font-label-md text-label-md rounded-lg flex items-center gap-2 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="print">print</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Tabbed Interface -->
+<div class="mb-lg">
+<div class="flex border-b border-outline-variant gap-lg overflow-x-auto scrollbar-hide">
+<button class="tab-btn pb-4 px-2 font-title-sm text-title-sm text-primary font-bold border-b-2 border-primary relative" id="tab-overview" onclick="switchTab('overview')">
+                        Overview
+                    </button>
+<button class="tab-btn pb-4 px-2 font-title-sm text-title-sm text-on-surface-variant font-medium hover:text-primary transition-all" id="tab-academic" onclick="switchTab('academic')">
+                        Academic History
+                    </button>
+<button class="tab-btn pb-4 px-2 font-title-sm text-title-sm text-on-surface-variant font-medium hover:text-primary transition-all" id="tab-attendance" onclick="switchTab('attendance')">
+                        Attendance
+                    </button>
+<button class="tab-btn pb-4 px-2 font-title-sm text-title-sm text-on-surface-variant font-medium hover:text-primary transition-all" id="tab-documents" onclick="switchTab('documents')">
+                        Documents
+                    </button>
+</div>
+</div>
+<!-- Tab Content Sections -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg" id="content-overview">
+<!-- Bento Grid Style Widgets -->
+<div class="md:col-span-8 space-y-lg">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg shadow-sm">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-title-sm text-title-sm text-primary">Performance Summary</h3>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="insights">insights</span>
+</div>
+<div class="grid grid-cols-3 gap-md">
+<div class="bg-surface-container-low p-md rounded-lg text-center">
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase mb-2">Cumulative GPA</p>
+<p class="text-[36px] font-bold text-primary">3.82</p>
+<p class="text-green-600 font-label-md text-label-md flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> 0.2
+                                </p>
+</div>
+<div class="bg-surface-container-low p-md rounded-lg text-center">
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase mb-2">Credits Earned</p>
+<p class="text-[36px] font-bold text-primary">94/120</p>
+<p class="font-label-md text-label-md text-on-surface-variant">78% Progress</p>
+</div>
+<div class="bg-surface-container-low p-md rounded-lg text-center">
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase mb-2">Rank</p>
+<p class="text-[36px] font-bold text-primary">12<span class="text-title-sm font-medium">/145</span></p>
+<p class="font-label-md text-label-md text-on-surface-variant">Top 10%</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg shadow-sm">
+<h3 class="font-title-sm text-title-sm text-primary mb-md">Personal Information</h3>
+<div class="grid grid-cols-2 gap-y-6">
+<div>
+<p class="font-label-xs text-label-xs text-on-surface-variant mb-1">Date of Birth</p>
+<p class="font-body-md text-body-md text-primary">May 14, 2002 (22 years)</p>
+</div>
+<div>
+<p class="font-label-xs text-label-xs text-on-surface-variant mb-1">Gender</p>
+<p class="font-body-md text-body-md text-primary">Male</p>
+</div>
+<div>
+<p class="font-label-xs text-label-xs text-on-surface-variant mb-1">Emergency Contact</p>
+<p class="font-body-md text-body-md text-primary">Sarah Ahamad (Mother)</p>
+</div>
+<div>
+<p class="font-label-xs text-label-xs text-on-surface-variant mb-1">Emergency Phone</p>
+<p class="font-body-md text-body-md text-primary">+1 (555) 012-9876</p>
+</div>
+<div class="col-span-2">
+<p class="font-label-xs text-label-xs text-on-surface-variant mb-1">Primary Address</p>
+<p class="font-body-md text-body-md text-primary">4521 Academic Drive, Apt 4B, Silicon Valley, CA 94025</p>
+</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 space-y-lg">
+<div class="bg-primary text-on-secondary rounded-xl p-lg shadow-lg relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[160px]" data-icon="account_balance">account_balance</span>
+</div>
+<h3 class="font-title-sm text-title-sm mb-md relative z-10">Financial Status</h3>
+<div class="mb-gutter relative z-10">
+<p class="font-label-xs text-label-xs opacity-70 mb-1">Outstanding Balance</p>
+<p class="text-[32px] font-bold">$1,240.00</p>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-3 rounded-lg font-bold hover:bg-secondary/90 transition-all relative z-10">
+                            Pay Fees
+                        </button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg shadow-sm">
+<h3 class="font-title-sm text-title-sm text-primary mb-md">Upcoming Deadlines</h3>
+<div class="space-y-4">
+<div class="flex items-start gap-3 p-3 rounded-lg bg-red-50 border-l-4 border-red-500">
+<div class="bg-red-500 text-white rounded p-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="event">event</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary font-bold">Algorithms Quiz</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Today at 2:00 PM</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 rounded-lg bg-yellow-50 border-l-4 border-yellow-500">
+<div class="bg-yellow-500 text-white rounded p-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="assignment">assignment</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary font-bold">Project Proposal</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Due in 2 days</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Academic History (Hidden by Default) -->
+<div class="hidden" id="content-academic">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-sm text-title-sm text-primary">Academic Record</h3>
+<div class="flex gap-2">
+<select class="bg-surface-container text-on-surface-variant border-none rounded-lg px-4 py-2 font-label-md text-label-md focus:ring-2 focus:ring-secondary/50">
+<option>All Semesters</option>
+<option>Semester II, 2024</option>
+<option>Semester I, 2024</option>
+</select>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Course Code</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Course Title</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Credits</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Grade</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container/30">
+<td class="px-lg py-md font-body-md text-body-md text-primary font-medium">CS301</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">Advanced Algorithms</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">4</td>
+<td class="px-lg py-md font-body-md text-body-md text-primary font-bold">A</td>
+<td class="px-lg py-md">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 font-bold text-[10px] rounded uppercase">Passed</span>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest hover:bg-surface-container/30">
+<td class="px-lg py-md font-body-md text-body-md text-primary font-medium">CS304</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">Database Management Systems</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">3</td>
+<td class="px-lg py-md font-body-md text-body-md text-primary font-bold">A-</td>
+<td class="px-lg py-md">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 font-bold text-[10px] rounded uppercase">Passed</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30">
+<td class="px-lg py-md font-body-md text-body-md text-primary font-medium">MAT202</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">Discrete Mathematics II</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant">3</td>
+<td class="px-lg py-md font-body-md text-body-md text-primary font-bold">B+</td>
+<td class="px-lg py-md">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 font-bold text-[10px] rounded uppercase">Passed</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Attendance Content (Placeholder) -->
+<div class="hidden" id="content-attendance">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg">
+<h3 class="font-title-sm text-title-sm text-primary mb-md">Attendance Trend</h3>
+<div class="h-64 flex items-end justify-between px-4 pb-4">
+<!-- Visual placeholder for bar chart -->
+<div class="w-12 bg-secondary/20 rounded-t h-[60%] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 font-label-xs text-label-xs hidden group-hover:block">60%</div>
+<div class="absolute bottom-[-24px] left-1/2 -translate-x-1/2 font-label-xs text-label-xs">Jan</div>
+</div>
+<div class="w-12 bg-secondary/40 rounded-t h-[85%] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 font-label-xs text-label-xs hidden group-hover:block">85%</div>
+<div class="absolute bottom-[-24px] left-1/2 -translate-x-1/2 font-label-xs text-label-xs">Feb</div>
+</div>
+<div class="w-12 bg-secondary rounded-t h-[94%] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 font-label-xs text-label-xs hidden group-hover:block">94%</div>
+<div class="absolute bottom-[-24px] left-1/2 -translate-x-1/2 font-label-xs text-label-xs">Mar</div>
+</div>
+<div class="w-12 bg-secondary/80 rounded-t h-[90%] relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 font-label-xs text-label-xs hidden group-hover:block">90%</div>
+<div class="absolute bottom-[-24px] left-1/2 -translate-x-1/2 font-label-xs text-label-xs">Apr</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg">
+<h3 class="font-title-sm text-title-sm text-primary mb-md">Quick Summary</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-md text-body-md text-on-surface-variant">Total Sessions</span>
+<span class="font-body-md text-body-md text-primary font-bold">142</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-md text-body-md text-on-surface-variant">Attended</span>
+<span class="font-body-md text-body-md text-primary font-bold">136</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-md text-body-md text-on-surface-variant">Late arrivals</span>
+<span class="font-body-md text-body-md text-yellow-600 font-bold">2</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="font-body-md text-body-md text-on-surface-variant">Total Percentage</span>
+<span class="px-3 py-1 bg-green-100 text-green-700 font-bold rounded-lg">95.7%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Documents (Hidden by Default) -->
+<div class="hidden" id="content-documents">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col items-center hover:border-secondary transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-[48px] text-on-surface-variant group-hover:text-secondary mb-2" data-icon="picture_as_pdf">picture_as_pdf</span>
+<p class="font-label-md text-label-md text-primary font-bold text-center">Transcript_2023.pdf</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">1.2 MB</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col items-center hover:border-secondary transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-[48px] text-on-surface-variant group-hover:text-secondary mb-2" data-icon="description">description</span>
+<p class="font-label-md text-label-md text-primary font-bold text-center">Enrolment_Form.doc</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">450 KB</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col items-center hover:border-secondary transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-[48px] text-on-surface-variant group-hover:text-secondary mb-2" data-icon="image">image</span>
+<p class="font-label-md text-label-md text-primary font-bold text-center">ID_Card_Front.jpg</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">2.1 MB</p>
+</div>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-md flex flex-col items-center justify-center hover:bg-surface-container-low transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[32px] text-on-surface-variant mb-2" data-icon="upload_file">upload_file</span>
+<p class="font-label-md text-label-md text-on-surface-variant font-bold">Upload New</p>
+</div>
+</div>
+</div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+        function switchTab(tabId) {
+            // Hide all content
+            const contentIds = ['overview', 'academic', 'attendance', 'documents'];
+            contentIds.forEach(id => {
+                document.getElementById('content-' + id).classList.add('hidden');
+            });
+
+            // Show selected content
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+
+            // Reset tab styles
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+                tab.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-primary');
+                tab.classList.add('text-on-surface-variant', 'font-medium');
+            });
+
+            // Set active tab style
+            const activeTab = document.getElementById('tab-' + tabId);
+            activeTab.classList.remove('text-on-surface-variant', 'font-medium');
+            activeTab.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-primary');
+        }
+
+        // Initialize tooltips or other micro-interactions
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.98)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-container-max mx-auto p-lg">
+<div class="flex gap-lg">
+<!-- Inner Sub-Navigation -->
+<nav class="w-64 flex-shrink-0 space-y-xs">
+<h3 class="font-label-xs text-label-xs uppercase tracking-widest text-on-surface-variant mb-md px-4">System Control</h3>
+<button class="w-full flex items-center gap-md px-4 py-3 rounded-xl bg-secondary-container text-on-secondary-container font-label-md text-label-md text-left">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+                        User Accounts
+                    </button>
+<button class="w-full flex items-center gap-md px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md text-left transition-all">
+<span class="material-symbols-outlined" data-icon="shield_person">shield_person</span>
+                        Roles &amp; Permissions
+                    </button>
+<button class="w-full flex items-center gap-md px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md text-left transition-all">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+                        System Branding
+                    </button>
+<button class="w-full flex items-center gap-md px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md text-left transition-all">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+                        General Settings
+                    </button>
+</nav>
+<!-- Dynamic Content Canvas -->
+<div class="flex-1 space-y-lg">
+<!-- Page Header & Actions -->
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-display-lg text-display-lg text-primary">User Accounts</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Manage institutional access and administrative privileges.</p>
+</div>
+<button class="px-xl py-3 bg-primary text-on-secondary rounded-lg font-title-sm text-title-sm flex items-center gap-sm shadow-sm hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                            Add New Student
+                        </button>
+</div>
+<!-- Filter & Search Bar -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex items-center gap-md">
+<div class="flex-1 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">filter_list</span>
+<input class="w-full pl-10 pr-4 py-2 border-outline-variant rounded-lg font-body-sm text-body-sm focus:border-secondary" placeholder="Filter by name, email or role..." type="text"/>
+</div>
+<button class="px-md py-2 border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-all">
+                            All Roles
+                        </button>
+<button class="px-md py-2 border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-all">
+                            Export CSV
+                        </button>
+</div>
+<!-- Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="px-lg py-md border-b border-outline-variant font-medium">User Profile</th>
+<th class="px-lg py-md border-b border-outline-variant font-medium">Role</th>
+<th class="px-lg py-md border-b border-outline-variant font-medium">Status</th>
+<th class="px-lg py-md border-b border-outline-variant font-medium">Last Login</th>
+<th class="px-lg py-md border-b border-outline-variant font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-lg py-md border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex-shrink-0 overflow-hidden">
+<img alt="Sarah Jenkins" data-alt="A professional portrait of a female academic administrator with a warm, confident smile. She is wearing a modern blazer, set against a clean, minimalist background with soft focus. The aesthetic is bright and high-key, using a corporate color palette of soft whites and deep navies to represent trust and efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACbRXLdiNsHLWyR8szdH97hPKFCeSsfxxO7G7c5VrynhTRFJcLJBTdZ79LCJDOLIiKOfLbV0yoL1uaqStN0-spnea0mKmif6P-PUowZHSjDjPLLMsHX7rsyUHuW-Lkxs6nvyu6PvwXe2L9u4PaDAuEjnXzCFgkFk5MPmiEAMkp72L8G8ErE2jvD1Wg1U8cAtYfaOvjSzdd2o0EWnOo4yRgUI0iJQH5eC42f4Kv2BbZQy1wBmjRqgUT0ePD9PF4ZkjfCcrUzRtR"/>
+</div>
+<div>
+<div class="font-semibold text-primary">Sarah Jenkins</div>
+<div class="text-on-surface-variant text-label-xs">sarah.jenkins@edumanager.io</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md border-b border-outline-variant">
+<span class="px-sm py-xs bg-secondary/10 text-secondary font-bold rounded text-label-xs uppercase">Super Admin</span>
+</td>
+<td class="px-lg py-md border-b border-outline-variant">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-green-700 font-medium">Active</span>
+</div>
+</td>
+<td class="px-lg py-md border-b border-outline-variant text-on-surface-variant">
+                                        2 hours ago
+                                    </td>
+<td class="px-lg py-md border-b border-outline-variant text-right">
+<button class="p-2 text-on-surface-variant hover:text-secondary hover:bg-secondary-container/10 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container/10 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-lg py-md border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex-shrink-0 overflow-hidden">
+<img alt="Marcus Chen" data-alt="A portrait of a male data analyst in a professional office setting. The person has an analytical expression, wearing modern spectacles, with a background of digital screens showing blurred data visualizations. The lighting is focused and clean, emphasizing clarity and technological expertise in a modern light-mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_nKwgovAWOPR0NnDIQn497vC96uUnFiYv5GC7kuUq6B16PS9opqlRKKbekzLFi9BchOZwBax6-hEFDfV6lbF70WDlo0UaqcvHtbmLTy9v2EO32GmL-PBwRcWc12F7wpTYIzC-29k4blz-JgurJ-H8aRFOO_ZPfGy52ZcULNMnUz3qpslZrNQ_SSqFKNq6zHgr45cFIFYqS66YN09zqSwcgCChgTjIcjR9QieSneFWAmF-1X5tpPYCq1U3tnLed6UBC1rKjiv1"/>
+</div>
+<div>
+<div class="font-semibold text-primary">Marcus Chen</div>
+<div class="text-on-surface-variant text-label-xs">m.chen@edumanager.io</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md border-b border-outline-variant">
+<span class="px-sm py-xs bg-tertiary-fixed text-on-tertiary-fixed-variant font-bold rounded text-label-xs uppercase">Registrar</span>
+</td>
+<td class="px-lg py-md border-b border-outline-variant">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-green-700 font-medium">Active</span>
+</div>
+</td>
+<td class="px-lg py-md border-b border-outline-variant text-on-surface-variant">
+                                        Yesterday, 4:22 PM
+                                    </td>
+<td class="px-lg py-md border-b border-outline-variant text-right">
+<button class="p-2 text-on-surface-variant hover:text-secondary hover:bg-secondary-container/10 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container/10 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-lg py-md border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex-shrink-0 overflow-hidden">
+<img alt="David Miller" data-alt="A professional headshot of a senior male executive in a corporate setting. He has a focused, reliable appearance, wearing a sharp navy suit. The environment is a blurred boardroom with cool, daylight-balanced lighting, reinforcing themes of administrative stability and professional trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqtegFaPPR9XjDdhKDDZRy0Ei6elxlRH-uZ2E65dXUpvM80IMkujvBLhsfFB0DD1BTqRbHPXmYtovuT4nYUjTyQ-YcPChKjf7CnkJO6ugETtIj9UPBtIRaXucHpI0gU34lIDSXNZQRn_xqv9nIHRa5589SyUZRSbQbC6WV6gJl7pRiFvzILJT2icQe5mgVhanpd2m9ZrPQbv-vdfB-c91agQF1xhBW0Tqs3Gjw7yCAgf9KgNfmoehJf0PVgiGGMT-LqDCC5fGF"/>
+</div>
+<div>
+<div class="font-semibold text-primary">David Miller</div>
+<div class="text-on-surface-variant text-label-xs">david.m@edumanager.io</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md border-b border-outline-variant">
+<span class="px-sm py-xs bg-outline-variant text-on-surface-variant font-bold rounded text-label-xs uppercase">Teacher</span>
+</td>
+<td class="px-lg py-md border-b border-outline-variant">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="text-on-surface-variant font-medium">Offline</span>
+</div>
+</td>
+<td class="px-lg py-md border-b border-outline-variant text-on-surface-variant">
+                                        3 days ago
+                                    </td>
+<td class="px-lg py-md border-b border-outline-variant text-right">
+<button class="p-2 text-on-surface-variant hover:text-secondary hover:bg-secondary-container/10 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container/10 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-lg py-md border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex-shrink-0 overflow-hidden">
+<img alt="Elisa Thompson" data-alt="A professional portrait of a female operations manager. She is looking directly at the camera with a calm, capable expression. The lighting is bright and even, casting soft shadows. The overall aesthetic is one of corporate efficiency, with a palette dominated by light grays and professional blues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUszY0rR5tosQins4KlvHa002wqu6uUNnDw7YJgv2i1nclg1Q7AOOWmkbadcn18Np7-Ga8Z8j_FvjGAyATFmcNc00I86CelHdPGU0OluzFQLm1JsQ1FH9JaYbft6TVagryk6DLN2IRrTzMg09PxO11Yvl6_StXjGCwdC8ntZNbytRO0P2tR1z6ejLjmAxYE2xqpxTJGfz5IRZTkJdrxPbUeScH46T8Tu7hHEPb_aoxg8h1ylIgMpW2gFEJtyFagX-tEcdO9F2B"/>
+</div>
+<div>
+<div class="font-semibold text-primary">Elisa Thompson</div>
+<div class="text-on-surface-variant text-label-xs">ethompson@edumanager.io</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-md border-b border-outline-variant">
+<span class="px-sm py-xs bg-secondary/10 text-secondary font-bold rounded text-label-xs uppercase">Billing Admin</span>
+</td>
+<td class="px-lg py-md border-b border-outline-variant">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-green-700 font-medium">Active</span>
+</div>
+</td>
+<td class="px-lg py-md border-b border-outline-variant text-on-surface-variant">
+                                        5 minutes ago
+                                    </td>
+<td class="px-lg py-md border-b border-outline-variant text-right">
+<button class="p-2 text-on-surface-variant hover:text-secondary hover:bg-secondary-container/10 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container/10 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Footer -->
+<div class="px-lg py-md bg-surface-container-lowest flex items-center justify-between border-t border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing 1 to 4 of 24 results</span>
+<div class="flex items-center gap-sm">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-4 py-2 bg-secondary text-on-secondary rounded-lg font-label-md text-label-md">1</button>
+<button class="px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-all">2</button>
+<button class="px-4 py-2 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-all">3</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Additional Context Section: Recent Activity Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="glass-card border border-outline-variant p-lg rounded-xl flex flex-col justify-between">
+<div>
+<h4 class="font-title-sm text-title-sm text-primary mb-xs">Role Utilization</h4>
+<p class="text-on-surface-variant font-label-md text-label-md">Current seat allocation vs limit</p>
+</div>
+<div class="mt-lg">
+<div class="flex justify-between items-end mb-xs">
+<span class="text-display-lg font-display-lg text-primary">82%</span>
+<span class="text-label-xs text-on-surface-variant font-bold uppercase">41 / 50 seats</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 82%"></div>
+</div>
+</div>
+</div>
+<div class="glass-card border border-outline-variant p-lg rounded-xl">
+<h4 class="font-title-sm text-title-sm text-primary mb-md">System Security</h4>
+<ul class="space-y-md">
+<li class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-green-600" data-icon="verified_user">verified_user</span>
+<div>
+<p class="font-label-md text-label-md text-primary">2FA Enabled</p>
+<p class="text-label-xs text-on-surface-variant">90% of admin users</p>
+</div>
+</li>
+<li class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="history">history</span>
+<div>
+<p class="font-label-md text-label-md text-primary">Audit Log</p>
+<p class="text-label-xs text-on-surface-variant">Storage active (365 days)</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="col-span-1 glass-card border border-outline-variant p-lg rounded-xl bg-primary text-on-secondary">
+<h4 class="font-title-sm text-title-sm mb-xs">Subscription Plan</h4>
+<p class="text-on-secondary/70 font-label-md text-label-md mb-lg">Institutional Pro Plan</p>
+<button class="w-full py-3 bg-secondary text-on-secondary rounded-lg font-label-md text-label-md hover:brightness-110 transition-all">
+                                Upgrade Plan
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+        // Simple micro-interaction for row clicks
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                // Mock selection visual
+                console.log('User selected for details');
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.02]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.02]');
+        });
+    </script>
+{% endblock %}

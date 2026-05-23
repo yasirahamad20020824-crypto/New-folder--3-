@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduManager - SMS Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#bcc7de",
+                        "on-secondary-fixed": "#001a42",
+                        "surface-tint": "#545f73",
+                        "primary-fixed": "#d8e3fb",
+                        "on-primary-container": "#8590a6",
+                        "inverse-surface": "#2d3133",
+                        "on-background": "#191c1e",
+                        "on-tertiary-container": "#8191a9",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "tertiary": "#041528",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#bcc7de",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-container": "#1a2a3e",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "background": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#111c2d",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#2170e4",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface": "#f7f9fb",
+                        "on-surface-variant": "#45474c",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-surface": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-error-container": "#93000a",
+                        "outline": "#75777d",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-secondary-container": "#fefcff",
+                        "primary": "#091426",
+                        "outline-variant": "#c5c6cd",
+                        "secondary": "#0058be",
+                        "surface-variant": "#e0e3e5",
+                        "primary-container": "#1e293b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "gutter": "20px",
+                        "sidebar-width": "260px",
+                        "container-max": "1440px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "label-xs": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-xs": ["11px", {"lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["13px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .chart-bar {
+            transition: height 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-primary flex flex-col z-50">
+<div class="p-lg">
+<div class="flex items-center gap-3 mb-xl">
+<div class="w-10 h-10 bg-secondary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="school">school</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-secondary">EduManager</h1>
+<p class="text-on-secondary/60 text-label-md">Record Keeping System</p>
+</div>
+</div>
+<nav class="space-y-1">
+<!-- Dashboard Active -->
+<a class="flex items-center gap-3 px-4 py-3 border-l-4 border-secondary bg-secondary-container/10 text-on-secondary-container transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary/70 hover:text-on-secondary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Students</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary/70 hover:text-on-secondary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary/70 hover:text-on-secondary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="grade">grade</span>
+<span class="font-label-md text-label-md">Academics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary/70 hover:text-on-secondary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</nav>
+<button class="mt-xl w-full py-3 px-4 bg-secondary text-white font-label-md text-label-md rounded shadow-sm hover:brightness-110 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Add New Student
+            </button>
+</div>
+<div class="mt-auto p-lg border-t border-white/10">
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary/70 hover:text-on-secondary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary/70 hover:text-on-secondary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+<span class="font-label-md text-label-md">User Management</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="ml-[260px] min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between px-gutter z-40 shadow-sm">
+<div class="flex items-center gap-gutter flex-1">
+<div class="relative w-full max-w-md focus-within:ring-2 focus-within:ring-secondary/50 rounded overflow-hidden transition-all">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container border-none focus:ring-0 text-body-sm font-body-sm" placeholder="Search records..." type="text"/>
+</div>
+<h2 class="font-title-sm text-title-sm font-semibold text-primary hidden lg:block">Student Management System</h2>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-all text-on-surface-variant relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full border-2 border-surface-container-lowest"></span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="backup">backup</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer p-1 rounded-full hover:bg-surface-container-high transition-all">
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of a middle-aged male school administrator with a warm and authoritative expression. He is wearing a sharp, navy blue tailored suit and standing in a brightly lit, modern school corridor with minimalist architectural lines. The lighting is crisp and corporate, highlighting a sophisticated and reliable professional environment with a palette of soft grays and deep blues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaSjL1a5foBbKy9m8nn4TVXC-gSS1BYV33yJmm3NXSzdJTkYbcemdeg_-Do9lPNrUWnBJBfOcbfr-OugNvE_p2gkC1OFB0piMYv2PBa2gHzCKPCOGJa6MDLeEGi9JAaMX0kg8ikw7L_qK6216KRhmOcUkSSI4Pfy0pntETzp2QoWQiOYurcWPcAQGxHVnD6af_WTQoJXBTIBY25-Yw2Nh5dUcu4fpjX_wWewOUz2pgJYrBFk718B83WwuYpdQfVe6DhsQhpuLO"/>
+<div class="flex flex-col">
+<span class="text-label-md font-bold text-primary leading-none">Admin User</span>
+<span class="text-label-xs text-on-surface-variant">System Master</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Canvas -->
+<main class="pt-24 pb-lg px-lg max-w-[1440px] mx-auto">
+<div class="flex items-end justify-between mb-xl">
+<div>
+<h2 class="font-display-lg text-display-lg text-primary">System Overview</h2>
+<p class="text-on-surface-variant font-body-md text-body-md mt-xs">Real-time metrics for academic year 2023-2024</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-2 py-2 px-4 border border-outline-variant rounded font-label-md text-label-md hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                        Filter View
+                    </button>
+<button class="flex items-center gap-2 py-2 px-4 bg-primary text-white rounded font-label-md text-label-md hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-xl">
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded hover:shadow-sm transition-all">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined p-2 bg-primary/5 text-primary rounded" data-icon="group">group</span>
+<span class="text-secondary font-label-md text-label-md">+2.5%</span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Total Students</p>
+<h3 class="text-display-lg font-display-lg text-primary mt-1">1,284</h3>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded hover:shadow-sm transition-all">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined p-2 bg-secondary/5 text-secondary rounded" data-icon="check_circle">check_circle</span>
+<span class="text-secondary font-label-md text-label-md">Stable</span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Daily Attendance</p>
+<h3 class="text-display-lg font-display-lg text-primary mt-1">94.2%</h3>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded hover:shadow-sm transition-all">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined p-2 bg-error/5 text-error rounded" data-icon="pending_actions">pending_actions</span>
+<span class="text-error font-label-md text-label-md font-bold">High</span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Pending Gradings</p>
+<h3 class="text-display-lg font-display-lg text-primary mt-1">48</h3>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded hover:shadow-sm transition-all">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined p-2 bg-success-container/5 text-emerald-600 rounded" data-icon="health_and_safety" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+<span class="text-emerald-600 font-label-md text-label-md">99.9%</span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">System Health</p>
+<h3 class="text-display-lg font-display-lg text-primary mt-1">Optimal</h3>
+</div>
+</div>
+<!-- Dashboard Body: Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Enrollment Trends Chart (2/3 width) -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant p-lg rounded flex flex-col">
+<div class="flex items-center justify-between mb-xl">
+<div>
+<h4 class="font-title-sm text-title-sm text-primary">Student Enrollment Trends</h4>
+<p class="text-body-sm text-on-surface-variant">Last 6 months comparison</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<span class="w-3 h-3 bg-secondary rounded-full"></span>
+<span class="text-label-xs text-on-surface-variant">New</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-3 h-3 bg-primary rounded-full"></span>
+<span class="text-label-xs text-on-surface-variant">Transfers</span>
+</div>
+</div>
+</div>
+<!-- Simplified Bar Chart Simulation -->
+<div class="flex-1 flex items-end justify-between gap-4 h-64 pt-4 border-b border-l border-outline-variant/30 px-2 relative">
+<!-- Chart Lines (Y-Axis Simulation) -->
+<div class="absolute inset-0 flex flex-col justify-between py-4 pointer-events-none">
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 group">
+<div class="w-full flex justify-center gap-1 items-end">
+<div class="w-6 bg-secondary chart-bar hover:brightness-110 cursor-pointer rounded-t-sm" style="height: 120px;"></div>
+<div class="w-6 bg-primary chart-bar hover:brightness-110 cursor-pointer rounded-t-sm" style="height: 40px;"></div>
+</div>
+<span class="text-label-xs text-on-surface-variant mt-2">JAN</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 group">
+<div class="w-full flex justify-center gap-1 items-end">
+<div class="w-6 bg-secondary chart-bar hover:brightness-110 cursor-pointer rounded-t-sm" style="height: 140px;"></div>
+<div class="w-6 bg-primary chart-bar hover:brightness-110 cursor-pointer rounded-t-sm" style="height: 30px;"></div>
+</div>
+<span class="text-label-xs text-on-surface-variant mt-2">FEB</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 group">
+<div class="w-full flex justify-center gap-1 items-end">
+<div class="w-6 bg-secondary chart-bar hover:brightness-110 cursor-pointer rounded-t-sm" style="height: 110px;"></div>
+<div class="w-6 bg-primary chart-bar hover:brightness-110 cursor-pointer rounded-t-sm" style="height: 55px;"></div>
+</div>
+<span class="text-label-xs text-on-surface-variant mt-2">MAR</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 group">
+<div class="w-full flex justify-center gap-1 items-end">
+<div class="w-6 bg-secondary chart-bar hover:brightness-110 cursor-pointer rounded-t-sm" style="height: 180px;"></div>
+<div class="w-6 bg-primary chart-bar hover:brightness-110 cursor-pointer rounded-t-sm" style="height: 25px;"></div>
+</div>
+<span class="text-label-xs text-on-surface-variant mt-2">APR</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 group">
+<div class="w-full flex justify-center gap-1 items-end">
+<div class="w-6 bg-secondary chart-bar hover:brightness-110 cursor-pointer rounded-t-sm" style="height: 160px;"></div>
+<div class="w-6 bg-primary chart-bar hover:brightness-110 cursor-pointer rounded-t-sm" style="height: 45px;"></div>
+</div>
+<span class="text-label-xs text-on-surface-variant mt-2">MAY</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 group">
+<div class="w-full flex justify-center gap-1 items-end">
+<div class="w-6 bg-secondary chart-bar hover:brightness-110 cursor-pointer rounded-t-sm" style="height: 210px;"></div>
+<div class="w-6 bg-primary chart-bar hover:brightness-110 cursor-pointer rounded-t-sm" style="height: 20px;"></div>
+</div>
+<span class="text-label-xs text-on-surface-variant mt-2">JUN</span>
+</div>
+</div>
+</div>
+<!-- Recent Activity (1/3 width) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded flex flex-col h-full">
+<div class="p-lg border-b border-outline-variant flex items-center justify-between">
+<h4 class="font-title-sm text-title-sm text-primary">Recent Activity</h4>
+<button class="text-secondary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="p-md space-y-md overflow-y-auto max-h-[350px]">
+<div class="flex gap-4 group">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+</div>
+<div>
+<p class="text-body-sm font-semibold text-primary">New Student Enrollment</p>
+<p class="text-body-sm text-on-surface-variant">Sarah Jenkins was added to Grade 10-B</p>
+<span class="text-label-xs text-on-primary-container">2 mins ago</span>
+</div>
+</div>
+<div class="flex gap-4 group">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</div>
+<div>
+<p class="text-body-sm font-semibold text-primary">Grade Updated</p>
+<p class="text-body-sm text-on-surface-variant">Mathematics mid-term for Section C</p>
+<span class="text-label-xs text-on-primary-container">1 hour ago</span>
+</div>
+</div>
+<div class="flex gap-4 group">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<div>
+<p class="text-body-sm font-semibold text-primary">Database Backup</p>
+<p class="text-body-sm text-on-surface-variant">System-wide auto-backup successful</p>
+<span class="text-label-xs text-on-primary-container">4 hours ago</span>
+</div>
+</div>
+<div class="flex gap-4 group">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+</div>
+<div>
+<p class="text-body-sm font-semibold text-primary">Notice Published</p>
+<p class="text-body-sm text-on-surface-variant">Summer break schedule released</p>
+<span class="text-label-xs text-on-primary-container">Yesterday</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Academic Calendar Preview (Full Width Bottom row - Bento style) -->
+<div class="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="md:col-span-2 bg-primary text-on-secondary p-xl rounded-xl relative overflow-hidden group">
+<div class="relative z-10 h-full flex flex-col justify-between">
+<div>
+<span class="inline-block px-3 py-1 bg-secondary rounded-full text-label-xs font-bold mb-4">UPCOMING EVENT</span>
+<h3 class="font-display-lg text-display-lg mb-2">Annual Sports Meet 2024</h3>
+<p class="text-on-secondary/70 font-body-md max-w-lg">Preparation and registration phase starts next week. Please ensure all student health records are updated.</p>
+</div>
+<div class="flex items-center gap-lg mt-8">
+<div class="flex -space-x-3">
+<img class="w-10 h-10 rounded-full border-2 border-primary object-cover" data-alt="Close-up portrait of a smiling female teacher in her late 30s with a professional look, set against a blurred academic background with warm, natural sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7sR8A4e-OD4cUd6SC2WSNDFdSxmI6szbPm_k1G6d6kupo7k10w3Cu0uftT7iEdYN6Ki3xsfFNtBm-w4E_fhyMYt6V8B4mGO1uMrVYXBpa2npaBmhJpVDsx-TS8EOCVeGDtsGD57-s1jmqUBUBO_UTdtIC9hg9Vdqj_P9yRefQgEoB96XdRCHBguj7h1j0gURe6ctvhlLLC69jo_LHcjfUKl8YmUKkqw9gjVUAZYPW8AAmphpUgy22iAwXbj051ZRi0t0kRE1R"/>
+<img class="w-10 h-10 rounded-full border-2 border-primary object-cover" data-alt="Portrait of a young male educator with a modern professional hairstyle, wearing a crisp white shirt, in a minimalist office setting with soft shadows and cool, clean lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgl0XVpdKok1KfYnmb_Ls3VJp03lliMVlXDGJEUd2jsyhTFb5xBz3qMRysFxMpqsankamXY8PIQO16jKnEyhAEYSAVuBsKkrIDz40OJa8HPmUEYzxuZaXAVPwDZjvZLpW8NbkfbqTdHgmB9hh05n-m5v5tjvcFggJwbosl4d9i2IKJ8wcfXKN28BF01iwgS-8zykZ-uWPNBlkukI3aCsiriulR54x7803GEIDxllQ4UDqUYb-EVsC0_ukmf4QD0nXkqN4xAV_b"/>
+<div class="w-10 h-10 rounded-full border-2 border-primary bg-secondary flex items-center justify-center text-label-xs">+12</div>
+</div>
+<span class="text-label-md">Organizing Committee</span>
+</div>
+</div>
+<!-- Background Decorative Element -->
+<div class="absolute right-[-50px] bottom-[-50px] w-64 h-64 bg-secondary/20 rounded-full blur-3xl group-hover:bg-secondary/30 transition-all duration-700"></div>
+<div class="absolute right-10 top-10 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="sports_soccer">sports_soccer</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-md">
+<h4 class="font-title-sm text-title-sm text-primary">Class Occupancy</h4>
+<span class="text-label-xs bg-emerald-100 text-emerald-800 px-2 py-1 rounded">HEALTHY</span>
+</div>
+<div class="space-y-md">
+<div>
+<div class="flex justify-between text-label-md mb-1">
+<span>Primary Wing</span>
+<span>88%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 88%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-md mb-1">
+<span>Secondary Wing</span>
+<span>92%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-md mb-1">
+<span>Senior Wing</span>
+<span>74%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 74%"></div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-lg py-3 border border-outline text-primary font-label-md rounded hover:bg-surface-container transition-all">
+                            Detailed Analytics
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Simple entrance animation for chart bars
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach(bar => {
+                const finalHeight = bar.style.height;
+                bar.style.height = '0px';
+                setTimeout(() => {
+                    bar.style.height = finalHeight;
+                }, 200);
+            });
+        });
+
+        // Hover effect for activity items
+        const activities = document.querySelectorAll('.group');
+        activities.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = 'translateX(4px)';
+                item.style.transition = 'transform 0.2s ease';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body></html>

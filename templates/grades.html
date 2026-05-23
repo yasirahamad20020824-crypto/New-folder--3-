@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- TopAppBar -->
+<header class="h-16 flex items-center justify-between px-gutter bg-surface-container-lowest border-b border-outline-variant shadow-sm z-40">
+<div class="flex items-center gap-md">
+<h1 class="font-title-sm text-title-sm font-semibold text-primary">Student Management System</h1>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-xs text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-md">grade</span>
+<span>Grade Calculation Utility</span>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-md">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined">backup</span>
+</button>
+</div>
+<div class="flex items-center gap-sm cursor-pointer hover:bg-surface-container-high p-1 pr-3 rounded-full transition-all border border-outline-variant">
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of a middle-aged male administrator with a confident expression, wearing a crisp white dress shirt and dark blue blazer. He is set against a blurred, bright office background with soft daylight filtering through windows, maintaining a clean corporate aesthetic with neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE0Vd5JLQWsfJ1HJVdqUGHSHS6reVSK8fqV2o0LuACUA46kyV_RslnuKb7yuAlemZ7hMCLq_Q-qkt0H8UeoUYYiqaMl71-jlFEtT9QAZRx-wlAaPpqqTc4Nzqgdf4s_cmYA7tc9J-vIxErFdPNOERGkfcjgrK2WIDTTx8af206ZEG1d7SJWao3Bew6ysv2j7gC-RVDA8QTTrSrYJtJs_ng7aNjsNPeCDy0FcWQH4RLbe1k7tQGdYxfFFYUkdlN3XD6bTX74Q0j"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary">Admin User</span>
+<span class="text-[10px] text-on-surface-variant leading-none uppercase tracking-wider">Super Administrator</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<div class="flex-1 overflow-y-auto p-lg custom-scrollbar">
+<div class="max-w-container-max mx-auto">
+<!-- Page Header Area -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-xl gap-lg">
+<div class="space-y-1">
+<h2 class="font-display-lg text-display-lg text-primary">Grade Logic &amp; Processing</h2>
+<p class="text-on-surface-variant font-body-md">Define your institution's grading scale and batch-process student results.</p>
+</div>
+<div class="flex gap-md">
+<button class="bg-surface-container-lowest border border-outline text-on-surface-variant px-md py-2 rounded font-label-md flex items-center gap-2 hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-md">save</span>
+                            Save Schema
+                        </button>
+<button class="bg-primary text-on-secondary px-xl py-2 rounded font-label-md flex items-center gap-2 hover:shadow-lg active:scale-95 transition-all" id="processBtn">
+<span class="material-symbols-outlined text-md">rocket_launch</span>
+                            Process Grades
+                        </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- Grading Scale Definition (Column 4) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-lg">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-title-sm text-title-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">tune</span>
+                                    Grading Scale
+                                </h3>
+<button class="text-secondary font-label-md hover:underline">+ Add Level</button>
+</div>
+<div class="space-y-md">
+<div class="grid grid-cols-5 gap-sm items-end">
+<div class="col-span-2">
+<label class="block font-label-md text-on-surface-variant mb-xs">Grade</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded p-2 text-primary focus:ring-2 focus:ring-secondary/50 outline-none" type="text" value="A"/>
+</div>
+<div class="col-span-2">
+<label class="block font-label-md text-on-surface-variant mb-xs">Min %</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded p-2 text-primary focus:ring-2 focus:ring-secondary/50 outline-none" type="number" value="80"/>
+</div>
+<button class="p-2 text-error hover:bg-error-container/20 rounded transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<div class="grid grid-cols-5 gap-sm items-end">
+<div class="col-span-2">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded p-2 text-primary focus:ring-2 focus:ring-secondary/50 outline-none" type="text" value="B"/>
+</div>
+<div class="col-span-2">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded p-2 text-primary focus:ring-2 focus:ring-secondary/50 outline-none" type="number" value="70"/>
+</div>
+<button class="p-2 text-error hover:bg-error-container/20 rounded transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<div class="grid grid-cols-5 gap-sm items-end border-b pb-md">
+<div class="col-span-2">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded p-2 text-primary focus:ring-2 focus:ring-secondary/50 outline-none" type="text" value="C"/>
+</div>
+<div class="col-span-2">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded p-2 text-primary focus:ring-2 focus:ring-secondary/50 outline-none" type="number" value="50"/>
+</div>
+<button class="p-2 text-error hover:bg-error-container/20 rounded transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<div class="bg-tertiary-fixed/30 p-md rounded-lg mt-md">
+<h4 class="font-label-md text-on-tertiary-fixed mb-xs">Processing Logic</h4>
+<p class="font-body-sm text-on-tertiary-fixed-variant italic">
+                                        "If average &gt;= 50 THEN Pass, ELSE Fail"
+                                    </p>
+</div>
+</div>
+</div>
+<!-- Calculation Statistics -->
+<div class="bg-primary-container text-white rounded-xl p-lg shadow-sm relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-title-sm text-title-sm mb-md opacity-80">Quick Preview</h3>
+<div class="flex justify-between items-center">
+<div>
+<span class="block text-display-lg font-display-lg">242</span>
+<span class="text-label-md opacity-70">Students Pending</span>
+</div>
+<div class="text-right">
+<span class="block text-display-lg font-display-lg text-secondary-fixed">88.4%</span>
+<span class="text-label-md opacity-70">Estimated Pass Rate</span>
+</div>
+</div>
+</div>
+<div class="absolute -right-8 -bottom-8 opacity-10">
+<span class="material-symbols-outlined text-[120px]">functions</span>
+</div>
+</div>
+</div>
+<!-- Summary Results Table (Column 8) -->
+<div class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col h-full">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-white">
+<h3 class="font-title-sm text-title-sm text-primary">Calculation Preview Summary</h3>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-md">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm focus:ring-2 focus:ring-secondary/50 outline-none" placeholder="Search student..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container text-on-surface-variant font-label-md sticky top-0 z-10">
+<tr>
+<th class="px-lg py-3 font-semibold uppercase tracking-wider">Student ID</th>
+<th class="px-lg py-3 font-semibold uppercase tracking-wider">Student Name</th>
+<th class="px-lg py-3 font-semibold uppercase tracking-wider text-center">Average %</th>
+<th class="px-lg py-3 font-semibold uppercase tracking-wider text-center">Grade</th>
+<th class="px-lg py-3 font-semibold uppercase tracking-wider text-right">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-sm divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-4 text-on-surface-variant font-medium">#ST-2024-001</td>
+<td class="px-lg py-4 text-primary font-semibold">Benjamin Carter</td>
+<td class="px-lg py-4 text-center">92%</td>
+<td class="px-lg py-4 text-center">
+<span class="font-bold text-secondary">A</span>
+</td>
+<td class="px-lg py-4 text-right">
+<span class="bg-secondary-container/10 text-secondary px-3 py-1 rounded-full font-label-md">Pass</span>
+</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-4 text-on-surface-variant font-medium">#ST-2024-002</td>
+<td class="px-lg py-4 text-primary font-semibold">Aria Henderson</td>
+<td class="px-lg py-4 text-center">74%</td>
+<td class="px-lg py-4 text-center">
+<span class="font-bold text-secondary">B</span>
+</td>
+<td class="px-lg py-4 text-right">
+<span class="bg-secondary-container/10 text-secondary px-3 py-1 rounded-full font-label-md">Pass</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-4 text-on-surface-variant font-medium">#ST-2024-003</td>
+<td class="px-lg py-4 text-primary font-semibold">Leo Mitchell</td>
+<td class="px-lg py-4 text-center">42%</td>
+<td class="px-lg py-4 text-center">
+<span class="font-bold text-error">F</span>
+</td>
+<td class="px-lg py-4 text-right">
+<span class="bg-error-container/20 text-error px-3 py-1 rounded-full font-label-md">Fail</span>
+</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-4 text-on-surface-variant font-medium">#ST-2024-004</td>
+<td class="px-lg py-4 text-primary font-semibold">Sophia Vance</td>
+<td class="px-lg py-4 text-center">88%</td>
+<td class="px-lg py-4 text-center">
+<span class="font-bold text-secondary">A</span>
+</td>
+<td class="px-lg py-4 text-right">
+<span class="bg-secondary-container/10 text-secondary px-3 py-1 rounded-full font-label-md">Pass</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-4 text-on-surface-variant font-medium">#ST-2024-005</td>
+<td class="px-lg py-4 text-primary font-semibold">Marcus Wright</td>
+<td class="px-lg py-4 text-center">61%</td>
+<td class="px-lg py-4 text-center">
+<span class="font-bold text-secondary">C</span>
+</td>
+<td class="px-lg py-4 text-right">
+<span class="bg-secondary-container/10 text-secondary px-3 py-1 rounded-full font-label-md">Pass</span>
+</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-4 text-on-surface-variant font-medium">#ST-2024-006</td>
+<td class="px-lg py-4 text-primary font-semibold">Olivia Thorne</td>
+<td class="px-lg py-4 text-center">54%</td>
+<td class="px-lg py-4 text-center">
+<span class="font-bold text-secondary">C</span>
+</td>
+<td class="px-lg py-4 text-right">
+<span class="bg-secondary-container/10 text-secondary px-3 py-1 rounded-full font-label-md">Pass</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-lg py-md border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between">
+<span class="text-body-sm text-on-surface-variant">Showing 1 to 6 of 242 entries</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined text-md">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-on-secondary font-label-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-high text-on-surface-variant font-label-md">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-high text-on-surface-variant font-label-md">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined text-md">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Support/Action Bar -->
+<div class="mt-lg grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="flex items-center gap-md p-md bg-white border border-outline-variant rounded-lg">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="font-label-md text-primary">Bulk Upload Results</p>
+<p class="text-[11px] text-on-surface-variant">CSV, XLSX support</p>
+</div>
+</div>
+<div class="flex items-center gap-md p-md bg-white border border-outline-variant rounded-lg">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">history</span>
+</div>
+<div>
+<p class="font-label-md text-primary">Calculation History</p>
+<p class="text-[11px] text-on-surface-variant">Last run: 2h ago</p>
+</div>
+</div>
+<div class="flex items-center gap-md p-md bg-white border border-outline-variant rounded-lg">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<p class="font-label-md text-primary">Notify Guardians</p>
+<p class="text-[11px] text-on-surface-variant">Email/SMS integration</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<!-- Success Modal (Hidden by default) -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-[60] flex items-center justify-center hidden opacity-0 transition-opacity duration-300" id="processingModal">
+<div class="bg-surface-container-lowest rounded-xl p-xl max-w-sm w-full shadow-2xl scale-95 transition-transform duration-300 transform" id="modalContent">
+<div class="text-center">
+<div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-md">
+<span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-xs">Processing Complete</h3>
+<p class="text-on-surface-variant font-body-md mb-lg">Grading logic has been applied to 242 student records. Results are now ready for publication.</p>
+<div class="flex flex-col gap-sm">
+<button class="bg-primary text-on-secondary py-3 rounded-lg font-label-md hover:shadow-lg transition-all" id="closeModal">View Results Report</button>
+<button class="text-secondary font-label-md py-2">Publish Grades Now</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+        const processBtn = document.getElementById('processBtn');
+        const modal = document.getElementById('processingModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeModal = document.getElementById('closeModal');
+
+        processBtn.addEventListener('click', () => {
+            // Simulate processing
+            processBtn.innerHTML = '<span class="material-symbols-outlined text-md animate-spin">sync</span> Processing...';
+            processBtn.classList.add('opacity-80', 'cursor-wait');
+
+            setTimeout(() => {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.add('opacity-100');
+                    modalContent.classList.remove('scale-95');
+                    modalContent.classList.add('scale-100');
+                }, 10);
+                
+                processBtn.innerHTML = '<span class="material-symbols-outlined text-md">rocket_launch</span> Process Grades';
+                processBtn.classList.remove('opacity-80', 'cursor-wait');
+            }, 1200);
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('opacity-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        });
+
+        // Close modal on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal.click();
+            }
+        });
+    </script>
+{% endblock %}

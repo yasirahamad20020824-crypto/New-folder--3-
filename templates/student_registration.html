@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-[1440px] mx-auto p-lg">
+<!-- Breadcrumbs / Header -->
+<div class="mb-xl flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="text-label-md font-label-md">Students</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-label-md font-label-md text-primary">New Registration</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary">Student Registration</h2>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-all rounded font-label-md text-label-md">Cancel</button>
+<button type="submit" class="px-6 py-2.5 bg-primary text-on-secondary hover:opacity-90 shadow-sm transition-all rounded font-label-md text-label-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                        Save Student
+                    </button>
+</div>
+</div>
+<form method="POST" action="{{ url_for('student_registration') }}">
+<div class="grid grid-cols-12 gap-lg">
+<!-- Main Form Section -->
+<div class="col-span-12 lg:col-span-8 space-y-lg">
+<!-- Section: Personal Information -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl shadow-sm">
+<div class="flex items-center gap-3 mb-xl">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-primary">Personal Information</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block">Full Name</label>
+<input class="w-full px-4 py-3 bg-white border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary/50 outline-none transition-all text-body-md font-body-md" type="text" value="Yasir Ahamad"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block">Registration Number</label>
+<input class="w-full px-4 py-3 bg-surface-container-low border border-outline-variant rounded text-on-surface-variant cursor-not-allowed font-body-md text-body-md" readonly="" type="text" value="E2420672"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block">Date of Birth</label>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-white border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary/50 outline-none transition-all text-body-md font-body-md" type="date" value="2008-05-14"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block">Gender</label>
+<div class="flex gap-4 pt-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input checked="" class="w-4 h-4 text-secondary border-outline focus:ring-secondary" name="gender" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-secondary">Male</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="w-4 h-4 text-secondary border-outline focus:ring-secondary" name="gender" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-secondary">Female</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="w-4 h-4 text-secondary border-outline focus:ring-secondary" name="gender" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-secondary">Other</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Contact Details -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl shadow-sm">
+<div class="flex items-center gap-3 mb-xl">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">contact_page</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-primary">Contact Details</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="space-y-xs col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant block">Email Address</label>
+<input class="w-full px-4 py-3 bg-white border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary/50 outline-none transition-all text-body-md font-body-md" placeholder="yasir.ahamad@example.com" type="email"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block">Mobile Number</label>
+<input class="w-full px-4 py-3 bg-white border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary/50 outline-none transition-all text-body-md font-body-md" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block">Guardian Name</label>
+<input class="w-full px-4 py-3 bg-white border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary/50 outline-none transition-all text-body-md font-body-md" placeholder="Parent or Guardian" type="text"/>
+</div>
+</div>
+</div>
+<!-- Section: Academic Placement -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl shadow-sm">
+<div class="flex items-center gap-3 mb-xl">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-primary">Academic Placement</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block">Grade / Class</label>
+<select class="w-full px-4 py-3 bg-white border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary/50 outline-none transition-all text-body-md font-body-md">
+<option>Select Grade</option>
+<option selected="" value="10">Grade 10</option>
+<option value="11">Grade 11</option>
+<option value="12">Grade 12</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block">Section</label>
+<select class="w-full px-4 py-3 bg-white border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary/50 outline-none transition-all text-body-md font-body-md">
+<option>Select Section</option>
+<option selected="" value="A">Section A</option>
+<option value="B">Section B</option>
+<option value="C">Section C</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant block">Roll Number</label>
+<input class="w-full px-4 py-3 bg-white border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary/50 outline-none transition-all text-body-md font-body-md" type="number" value="42"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar / Quick Actions -->
+<div class="col-span-12 lg:col-span-4 space-y-lg">
+<!-- Profile Upload Card -->
+<div class="bg-white border border-outline-variant p-lg rounded-xl shadow-sm text-center">
+<div class="relative w-32 h-32 mx-auto mb-md">
+<div class="w-full h-full rounded-full bg-surface-container-high flex items-center justify-center border-4 border-white shadow-md overflow-hidden">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant">person</span>
+<img alt="Student Profile Placeholder" class="absolute inset-0 w-full h-full object-cover" data-alt="Close-up studio portrait of a young South Asian male student, Yasir Ahamad, smiling confidently with a professional academic backdrop. High-key lighting highlights facial features against a blurred neutral classroom setting. The aesthetic is clean, corporate, and focuses on educational success and personal reliability. Colors are soft and natural." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgq0uK9DMmXY0YLLioM9U7mMMWTvww3cYMuFMG0aj68te2Nd_lI8lZkIUgq1Ut0tKiLiEp9e63BKUD3Dt3JLQBa9uV_PORQykgw1EOZdeSHk9OoYRRFJ1GJ04GXxT_AnmspG8GlZVwBlgQVEJ3KD3OBxFnwqLyRhc6Im3MMX7W-W-oTHoOg0rlR9f2NofxRLdgGiM41yhsND2pkFTV1igeJJi4U5hu0mYAHi4Gfj9dhyO85Whb1b82CUt9IgtC0zroURnNdh7b"/>
+</div>
+<button class="absolute bottom-0 right-0 w-10 h-10 bg-secondary text-on-secondary rounded-full flex items-center justify-center border-2 border-white shadow-lg hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</button>
+</div>
+<h4 class="font-title-sm text-title-sm text-primary">Student Portrait</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Upload a recent professional photo. PNG or JPG, max 2MB.</p>
+<button class="mt-xl w-full py-2.5 border border-secondary text-secondary font-label-md text-label-md rounded hover:bg-secondary/5 transition-colors">Change Photo</button>
+</div>
+<!-- Enrollment Progress / Meta -->
+<div class="bg-surface-container border border-outline-variant p-lg rounded-xl">
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-lg">Registration Status</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="font-label-md text-label-md text-primary leading-tight">Identity Verified</p>
+<p class="text-[11px] text-on-surface-variant">Confirmed via Aadhar/ID</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="font-label-md text-label-md text-primary leading-tight">Eligibility Checked</p>
+<p class="text-[11px] text-on-surface-variant">Meets grade requirements</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">pending</span>
+<div>
+<p class="font-label-md text-label-md text-primary leading-tight">Document Upload</p>
+<p class="text-[11px] text-on-surface-variant">Pending birth certificate</p>
+</div>
+</div>
+</div>
+<div class="mt-xl pt-lg border-t border-outline-variant">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Profile Completion</span>
+<span class="font-label-md text-label-md text-secondary">85%</span>
+</div>
+<div class="w-full bg-outline-variant h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 85%"></div>
+</div>
+</div>
+</div>
+<!-- Help Card -->
+<div class="bg-primary-container p-lg rounded-xl text-on-secondary shadow-lg">
+<div class="flex items-center gap-3 mb-md">
+<span class="material-symbols-outlined text-secondary-fixed">info</span>
+<h4 class="font-title-sm text-title-sm">Registration Tip</h4>
+</div>
+<p class="font-body-sm text-body-sm opacity-80 leading-relaxed">
+                            Ensure the student's legal name matches their previous academic transcripts to prevent verification delays during board examinations.
+                        </p>
+<a class="inline-block mt-md text-secondary-fixed font-label-md text-label-md hover:underline" href="#">View handbook →</a>
+</div>
+</div>
+</div>
+</form>
+</main>
+</div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<!-- Success Toast (Interaction Sample) -->
+<div class="fixed bottom-lg right-lg bg-inverse-surface text-inverse-on-surface px-lg py-md rounded-lg shadow-2xl flex items-center gap-3 transform translate-y-24 transition-transform duration-300 z-[100]" id="toast">
+<span class="material-symbols-outlined text-green-400">check_circle</span>
+<span class="font-body-sm text-body-sm">Student data autosaved at 10:42 AM</span>
+</div>
+<script>
+        // Micro-interaction: Mock autosave effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('input, select');
+            const toast = document.getElementById('toast');
+            
+            inputs.forEach(input => {
+                input.addEventListener('change', () => {
+                    toast.classList.remove('translate-y-24');
+                    setTimeout(() => {
+                        toast.classList.add('translate-y-24');
+                    }, 3000);
+                });
+            });
+        });
+    </script>
+{% endblock %}

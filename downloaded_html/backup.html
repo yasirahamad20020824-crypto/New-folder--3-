@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Backup &amp; Restore | EduManager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#bcc7de",
+                        "on-secondary-fixed": "#001a42",
+                        "surface-tint": "#545f73",
+                        "primary-fixed": "#d8e3fb",
+                        "on-primary-container": "#8590a6",
+                        "inverse-surface": "#2d3133",
+                        "on-background": "#191c1e",
+                        "on-tertiary-container": "#8191a9",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "tertiary": "#041528",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#bcc7de",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-container": "#1a2a3e",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "background": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed": "#111c2d",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#2170e4",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface": "#f7f9fb",
+                        "on-surface-variant": "#45474c",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-surface": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-error-container": "#93000a",
+                        "outline": "#75777d",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-secondary-container": "#fefcff",
+                        "primary": "#091426",
+                        "outline-variant": "#c5c6cd",
+                        "secondary": "#0058be",
+                        "surface-variant": "#e0e3e5",
+                        "primary-container": "#1e293b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "gutter": "20px",
+                        "sidebar-width": "260px",
+                        "container-max": "1440px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "label-xs": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-xs": ["11px", {"lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["13px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[260px] flex flex-col z-50 bg-primary dark:bg-primary">
+<div class="p-lg flex flex-col gap-xs">
+<h1 class="font-headline-md text-headline-md font-bold text-on-secondary">EduManager</h1>
+<p class="font-label-md text-label-md text-on-secondary/60">Record Keeping System</p>
+</div>
+<nav class="flex-1 px-sm mt-md space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary/70 hover:text-on-secondary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary/70 hover:text-on-secondary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Students</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary/70 hover:text-on-secondary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary/70 hover:text-on-secondary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="grade">grade</span>
+<span class="font-label-md text-label-md">Academics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary/70 hover:text-on-secondary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</nav>
+<div class="mt-auto p-sm border-t border-white/10 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary/70 hover:text-on-secondary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary/70 hover:text-on-secondary hover:bg-white/5 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+<span class="font-label-md text-label-md">User Management</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 h-16 flex items-center justify-between px-gutter z-40 bg-surface-container-lowest border-b border-outline-variant shadow-sm w-[calc(100%-260px)]">
+<div class="flex items-center gap-md">
+<span class="font-title-sm text-title-sm font-semibold text-primary">Student Management System</span>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center bg-surface-container-low px-sm py-1.5 rounded-lg border border-outline-variant focus-within:ring-2 focus-within:ring-secondary/50">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm text-on-surface w-64" placeholder="Search system logs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-full relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full border-2 border-surface-container-lowest"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-full">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 text-primary font-bold border-b-2 border-primary hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="backup">backup</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-sm cursor-pointer hover:bg-surface-container-high p-1 rounded-full pr-3 transition-all">
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A professional headshot of a mature male administrator with grey hair and glasses, wearing a sharp navy blue suit and a crisp white shirt. The lighting is clean and cinematic, with a soft blur in the background suggesting a modern corporate office environment. The overall aesthetic is professional, reliable, and trustworthy, using a palette of soft whites and deep blues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK2m7QD5ggQtarvZmA089uBGlqBpC0yvqc0n-4HT5zJoN2Eq1__zqH94bYfBountgMZCWD5m-t2vURIaogDLjjrH9KRtO42b89v_F7GUVPJt78BE5UJommg_cMocxcuioG7CtJnizLJWkH1dlwJtpmeP5CFFF8g1OBt48xHGg6oXahdmEgIGFSkl6C-lYj_834D0XbzoWLg52kdLtqPGomxMAdBuHL6cwGG6BCzBa8j1F8CEvTx9oN8zRL960vWvWz9ca8zwjA"/>
+<div class="hidden lg:block text-left">
+<p class="font-label-md text-label-md text-on-surface leading-tight">Admin User</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">System Root</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-16 min-h-screen">
+<div class="max-w-[1440px] mx-auto p-lg">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-display-lg text-display-lg text-primary">Backup &amp; Restore</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Manage system data integrity with manual and automated recovery points.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-2 px-md py-2.5 bg-surface-container-lowest border border-outline-variant text-primary font-label-md text-label-md rounded-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="history">history</span>
+                        Full Log History
+                    </button>
+<button class="flex items-center gap-2 px-lg py-2.5 bg-primary text-on-secondary font-label-md text-label-md rounded-lg hover:opacity-90 active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                        Create Manual Backup
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-12 gap-lg mb-xl">
+<!-- Quick Actions Card -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<h3 class="font-title-sm text-title-sm text-primary mb-md">System Health</h3>
+<div class="space-y-md">
+<div class="flex items-center justify-between p-md bg-secondary/5 rounded-lg border border-secondary/10">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="storage" data-weight="fill">storage</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Database Size</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1.2 GB of 5 GB</p>
+</div>
+</div>
+<span class="font-label-md text-label-md text-secondary">24% Used</span>
+</div>
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Last Backup</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">4 hours ago</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant flex flex-col gap-sm">
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-container-high rounded-lg transition-all group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary" data-icon="schedule">schedule</span>
+<span class="font-label-md text-label-md">Schedule Auto-Backup</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-container-high rounded-lg transition-all group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary" data-icon="upload_file">upload_file</span>
+<span class="font-label-md text-label-md">Restore from File</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Active Schedule Glass Card -->
+<div class="col-span-12 lg:col-span-8 relative overflow-hidden bg-gradient-to-br from-primary to-primary-container rounded-xl p-lg text-on-secondary shadow-xl">
+<div class="absolute -right-20 -top-20 w-80 h-80 bg-secondary/10 rounded-full blur-3xl"></div>
+<div class="relative z-10 h-full flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="px-3 py-1 bg-white/10 rounded-full text-label-xs font-label-xs uppercase tracking-wider">Active Policy</span>
+<h3 class="font-headline-md text-headline-md mt-sm">Nightly Cloud Sync</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+<span class="font-label-md text-label-md">System Ready</span>
+</div>
+</div>
+<div class="mt-auto grid grid-cols-3 gap-md">
+<div class="bg-white/5 p-md rounded-lg backdrop-blur-md border border-white/10">
+<p class="font-label-xs text-label-xs text-on-secondary/60">Frequency</p>
+<p class="font-title-sm text-title-sm mt-xs">Every 24 Hours</p>
+</div>
+<div class="bg-white/5 p-md rounded-lg backdrop-blur-md border border-white/10">
+<p class="font-label-xs text-label-xs text-on-secondary/60">Next Run</p>
+<p class="font-title-sm text-title-sm mt-xs">Today, 02:00 AM</p>
+</div>
+<div class="bg-white/5 p-md rounded-lg backdrop-blur-md border border-white/10">
+<p class="font-label-xs text-label-xs text-on-secondary/60">Destination</p>
+<p class="font-title-sm text-title-sm mt-xs">Amazon S3</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent History Table Section -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-title-sm text-title-sm text-primary">Backup History</h3>
+<div class="flex items-center gap-sm">
+<span class="text-body-sm font-body-sm text-on-surface-variant mr-md">Showing last 10 records</span>
+<div class="flex border border-outline-variant rounded-lg overflow-hidden">
+<button class="px-3 py-1.5 bg-surface-container-high text-primary"><span class="material-symbols-outlined text-[18px]" data-icon="view_list">view_list</span></button>
+<button class="px-3 py-1.5 hover:bg-surface-container-low text-on-surface-variant"><span class="material-symbols-outlined text-[18px]" data-icon="grid_view">grid_view</span></button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Reference ID</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Timestamp</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Source / Type</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Size</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="description">description</span>
+<span class="font-label-md text-label-md font-semibold text-primary">BK-20231027-01</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-body-sm text-on-surface">Oct 27, 2023 · 04:12 PM</td>
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary">Manual Snapshot</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Admin triggered</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-body-sm text-on-surface">842.5 MB</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-100 text-green-800 text-label-xs font-bold uppercase tracking-tight">
+<span class="w-1.5 h-1.5 bg-green-600 rounded-full"></span>
+                                        Completed
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-secondary-container/20 rounded text-secondary transition-colors" title="Download"><span class="material-symbols-outlined text-[20px]" data-icon="download">download</span></button>
+<button class="p-1.5 hover:bg-secondary-container/20 rounded text-secondary transition-colors" title="Restore"><span class="material-symbols-outlined text-[20px]" data-icon="restore">restore</span></button>
+<button class="p-1.5 hover:bg-error-container/20 rounded text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings_backup_restore">settings_backup_restore</span>
+<span class="font-label-md text-label-md font-semibold text-primary">BK-20231027-00</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-body-sm text-on-surface">Oct 27, 2023 · 02:00 AM</td>
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary">Scheduled Auto</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Daily system run</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-body-sm text-on-surface">1.1 GB</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-100 text-green-800 text-label-xs font-bold uppercase tracking-tight">
+<span class="w-1.5 h-1.5 bg-green-600 rounded-full"></span>
+                                        Completed
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-secondary-container/20 rounded text-secondary transition-colors" title="Download"><span class="material-symbols-outlined text-[20px]" data-icon="download">download</span></button>
+<button class="p-1.5 hover:bg-secondary-container/20 rounded text-secondary transition-colors" title="Restore"><span class="material-symbols-outlined text-[20px]" data-icon="restore">restore</span></button>
+<button class="p-1.5 hover:bg-error-container/20 rounded text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 - Error State -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-icon="error">error</span>
+<span class="font-label-md text-label-md font-semibold text-primary">BK-20231026-00</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-body-sm text-on-surface">Oct 26, 2023 · 02:00 AM</td>
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary">Scheduled Auto</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Daily system run</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-body-sm text-on-surface">--</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-error text-label-xs font-bold uppercase tracking-tight">
+<span class="w-1.5 h-1.5 bg-error rounded-full"></span>
+                                        Failed
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-secondary-container/20 rounded text-secondary transition-colors" title="Retry"><span class="material-symbols-outlined text-[20px]" data-icon="refresh">refresh</span></button>
+<button class="p-1.5 hover:bg-error-container/20 rounded text-error transition-colors" title="View Error"><span class="material-symbols-outlined text-[20px]" data-icon="info">info</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="upload_file">upload_file</span>
+<span class="font-label-md text-label-md font-semibold text-primary">REST-20231025-X</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-body-sm text-on-surface">Oct 25, 2023 · 11:20 AM</td>
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary">Manual Restore</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">From external drive</span>
+</div>
+</td>
+<td class="px-lg py-md font-body-sm text-body-sm text-on-surface">2.4 GB</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/20 text-secondary text-label-xs font-bold uppercase tracking-tight">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full"></span>
+                                        Restored
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-secondary-container/20 rounded text-secondary transition-colors" title="Details"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-lg py-md border-t border-outline-variant flex items-center justify-between">
+<p class="font-label-md text-label-md text-on-surface-variant">Page 1 of 24</p>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-lg text-on-surface-variant opacity-50 cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-2 border border-outline-variant rounded-lg text-primary hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Warning Callout -->
+<div class="mt-xl p-lg bg-error/5 border border-error/10 rounded-xl flex items-start gap-md">
+<span class="material-symbols-outlined text-error mt-xs" data-icon="warning">warning</span>
+<div>
+<h4 class="font-title-sm text-title-sm text-error">Critical Action Policy</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Restoring data will overwrite all current system records. Ensure you have created a manual snapshot before proceeding with any restoration process. This action cannot be undone.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for quick backup -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-secondary text-on-secondary rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center z-50 group">
+<span class="material-symbols-outlined" data-icon="backup" data-weight="fill">backup</span>
+<span class="absolute right-16 bg-primary text-on-secondary px-3 py-1 rounded text-label-md font-label-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Instant Backup</span>
+</button>
+<script>
+        // Simple micro-interaction for manual backup button
+        const manualBackupBtn = document.querySelector('button.bg-primary.text-on-secondary');
+        if (manualBackupBtn) {
+            manualBackupBtn.addEventListener('click', () => {
+                const originalContent = manualBackupBtn.innerHTML;
+                manualBackupBtn.innerHTML = `
+                    <span class="material-symbols-outlined animate-spin text-[20px]" data-icon="autorenew">autorenew</span>
+                    Preparing...
+                `;
+                manualBackupBtn.classList.add('opacity-80', 'pointer-events-none');
+                
+                setTimeout(() => {
+                    manualBackupBtn.innerHTML = `
+                        <span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+                        Success
+                    `;
+                    manualBackupBtn.classList.replace('bg-primary', 'bg-green-600');
+                    
+                    setTimeout(() => {
+                        manualBackupBtn.innerHTML = originalContent;
+                        manualBackupBtn.classList.replace('bg-green-600', 'bg-primary');
+                        manualBackupBtn.classList.remove('opacity-80', 'pointer-events-none');
+                    }, 2000);
+                }, 2500);
+            });
+        }
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        const searchContainer = searchInput?.parentElement;
+        if (searchInput && searchContainer) {
+            searchInput.addEventListener('focus', () => searchContainer.classList.add('border-secondary'));
+            searchInput.addEventListener('blur', () => searchContainer.classList.remove('border-secondary'));
+        }
+    </script>
+</body></html>
